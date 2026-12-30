@@ -3,6 +3,7 @@ import { Link, graphql } from 'gatsby';
 import Layout from '../components/layout';
 import SEO from '../components/seo';
 import { useBrewGuide } from '../context/BrewGuideContext';
+import { slugify } from '../utils/utilityFunctions';
 
 // Import product images
 import moodMagickImage from '../assets/images/products/mood-magick-thumbnail.jpg';
@@ -256,9 +257,38 @@ const BrewGuides = ({ data }) => {
     }
   }, [selectedProduct]);
 
+  const siteUrl = 'https://www.veera.co.za';
+  const brewSchemas = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${siteUrl}/brew-guides/#webpage`,
+      url: `${siteUrl}/brew-guides/`,
+      name: "Brew Guides | Vee/Ra Botanical Blends",
+      description:
+        "Step-by-step brew guides for Vee/Ra ceremonial cacao blends and herbal coffee alternatives – blender, French press, froth and jar shaking methods.",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      inLanguage: "en",
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: brewGuidePosts.map((post, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `${siteUrl}/brew-guides/${post.fields?.slug || slugify(post.frontmatter.title)}/`,
+          name: post.frontmatter.title,
+        })),
+      },
+    },
+  ];
+
   return (
     <Layout>
-      <SEO title="Brew Guides" description="Master the art of brewing your Vee/Ra botanical blends with our expert guides" />
+      <SEO
+        title="Brew Guides – How to Brew Cacao Blends & Coffee Alternatives"
+        description="Master the art of brewing Vee/Ra ceremonial cacao blends and herbal coffee alternatives with our easy step-by-step brew guides for blender, French press, froth and jar methods."
+        keywords="how to brew cacao, cacao brew guide, French press cacao, ceremonial cacao preparation, coffee alternative brew guide, Vee/Ra brew guides"
+        structuredData={brewSchemas}
+      />
       
       <div className="brew-guides-page">
         <div className="container">
@@ -344,18 +374,33 @@ const BrewGuides = ({ data }) => {
                             ))}
                           </ul>
                         </div>
-                      <Link 
+                      <Link
                         to={`/brew-guides/${method.id}`}
                         className="brewing-method-card__button brewing-method-card__button--coming-soon"
-                        title="Video guides are coming soon! Check back later for step-by-step video instructions."
                       >
-                        Video Guide Coming Soon
+                        Read Brew Guide
                       </Link>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
+          )}
+
+          {/* Always-available index of all brew guides for discoverability */}
+          {brewGuidePosts.length > 0 && (
+            <section className="brew-guides-index" aria-label="All brew guides">
+              <h2>All Brew Guides</h2>
+              <ul>
+                {brewGuidePosts.map((post) => (
+                  <li key={post.fields?.slug || post.frontmatter.slug}>
+                    <Link to={`/brew-guides/${post.fields?.slug || post.frontmatter.slug}`}>
+                      {post.frontmatter.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
         </div>
       </div>
@@ -371,6 +416,9 @@ export const query = graphql`
     ) {
       edges {
         node {
+          fields {
+            slug
+          }
           frontmatter {
             title
             slug

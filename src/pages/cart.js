@@ -75,7 +75,7 @@ const CartPage = () => {
     console.log("estimatedCost", estimatedCost)
     return (
       <Layout>
-        <SEO title="Cart" />
+        <SEO title="Shopping Cart" noindex description="Your Vee/Ra shopping cart." />
         <Header />
         
         <div className="rn-portfolio-area pt--200 pb--150 bg-color-white portfolio-style-1 cart-container">
@@ -114,7 +114,7 @@ const CartPage = () => {
   else {
     return (
       <Layout>
-        <SEO title="Cart" />
+        <SEO title="Shopping Cart" noindex description="Your Vee/Ra shopping cart." />
         <Header />
         
         <div className="rn-portfolio-area pt--200 pb--150 bg-color-white portfolio-style-1 cart-container">

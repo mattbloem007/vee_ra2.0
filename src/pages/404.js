@@ -5,7 +5,7 @@ import Client from "../components/client";
 
 const NotFoundPage = () => (
   <Layout>
-    <SEO title="404: Not found" />
+    <SEO title="Page Not Found" noindex description="The page you are looking for could not be found." />
     <Client />
     <div className="error-page-wrapper">
         <div className="container">

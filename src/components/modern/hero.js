@@ -17,7 +17,7 @@ const options = {
     [BLOCKS.EMBEDDED_ASSET]: node => {
       return (
         <div className="blog-image">
-          <GatsbyImage image={node.data.target.gatsbyImageData} alt={node.data.target.title} />
+          <GatsbyImage image={node.data.target.gatsbyImageData} alt={node.data.target.title || "Vee/Ra botanical blend image"} />
         </div>
       );
     },
@@ -83,8 +83,9 @@ const Hero = () => {
         <div className="hero__logo-stamp">
           <GatsbyImage 
             image={logo} 
-            alt="Vee/Ra Logo" 
+            alt="Vee/Ra Botanical Blends logo" 
             className="hero__logo-stamp__image"
+            loading="eager"
           />
         </div>
         
@@ -93,8 +94,9 @@ const Hero = () => {
             {heroImage ? (
               <GatsbyImage 
                 image={heroImage} 
-                alt="Hero Image" 
+                alt={heroData.title ? `${heroData.title} – Vee/Ra Botanical Blends` : "Vee/Ra ceremonial cacao botanical blends"} 
                 className="hero__image__content"
+                loading="eager"
               />
             ) : (
               <div className="hero__image-placeholder">

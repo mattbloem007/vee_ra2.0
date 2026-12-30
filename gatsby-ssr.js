@@ -12,6 +12,22 @@ import { BrewGuideProvider } from "./src/context/BrewGuideContext"
 export function onRenderBody({ setHeadComponents}) {
  setHeadComponents([
     <link
+      key="preconnect-umami"
+      rel="preconnect"
+      href="https://mattbloemanalytics.netlify.app"
+    />,
+    <link
+      key="dns-prefetch-umami"
+      rel="dns-prefetch"
+      href="https://mattbloemanalytics.netlify.app"
+    />,
+    <script
+      key="umami-analytics"
+      defer
+      src="https://mattbloemanalytics.netlify.app/script.js"
+      data-website-id="20c4ba37-cc66-464c-af08-e0534525886e"
+    />,
+    <link
       key="preload-font-rozelle"
       rel="preload"
       href="/fonts/Rozelle-Regular.otf"

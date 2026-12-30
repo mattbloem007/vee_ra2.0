@@ -8,68 +8,80 @@ import Process from "../components/modern/process";
 import BlogSection from "../components/modern/blog";
 import Contact from "../components/modern/contact";
 
+const SITE_URL = "https://www.veera.co.za";
+
 const IndexPage = () => {
   // Structured data for the homepage with cacao focus
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Vee/Ra Botanical Blends - Premium Ceremonial Cacao & Coffee Alternatives",
-    "description": "Premium ceremonial cacao blends and coffee alternative herbal wellness products. Expertly crafted cacao ceremonies, ceremonial grade cacao, and natural coffee substitutes for health, longevity, and inner harmony.",
-    "url": "https://vee-ra.netlify.app",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://vee-ra.netlify.app/search?q={search_term_string}",
-      "query-input": "required name=search_term_string"
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: "Vee/Ra Botanical Blends | Ceremonial Cacao & Coffee Alternatives",
+      description:
+        "Premium ceremonial cacao blends and coffee alternative herbal wellness products crafted in South Africa for health, longevity, and inner harmony.",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en",
     },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vee/Ra Botanical Blends",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://vee-ra.netlify.app/static/logo.png"
-      }
-    },
-    "mainEntity": {
+    {
+      "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Cacao Blends & Wellness Products",
-      "description": "Premium ceremonial cacao blends and coffee alternative herbal wellness products",
-      "itemListElement": [
+      "@id": `${SITE_URL}/#products`,
+      name: "Cacao Blends & Wellness Products",
+      description:
+        "Premium ceremonial cacao blends and coffee alternative herbal wellness products",
+      itemListElement: [
         {
-          "@type": "Product",
-          "position": 1,
-          "name": "Mood Magick Cacao Blend",
-          "description": "Ceremonial cacao blend for emotional balance and mood enhancement",
-          "url": "https://vee-ra.netlify.app/store#mood-magick",
-          "category": "Ceremonial Cacao"
+          "@type": "ListItem",
+          position: 1,
+          item: {
+            "@type": "Product",
+            name: "Mood Magick Cacao Blend",
+            description:
+              "Energising ceremonial cacao blend with lion's mane, reishi and ashwagandha for emotional balance and mood enhancement.",
+            url: `${SITE_URL}/store/`,
+            category: "Ceremonial Cacao",
+            brand: { "@type": "Brand", name: "Vee/Ra Botanical Blends" },
+          },
         },
         {
-          "@type": "Product",
-          "position": 2,
-          "name": "Moon Mylk Cacao Blend",
-          "description": "Lunar-inspired ceremonial cacao blend for intuition and feminine energy",
-          "url": "https://vee-ra.netlify.app/store#moon-mylk",
-          "category": "Ceremonial Cacao"
+          "@type": "ListItem",
+          position: 2,
+          item: {
+            "@type": "Product",
+            name: "Moon Mylk Cacao Blend",
+            description:
+              "Relaxing lunar-inspired ceremonial cacao and turmeric latte blend for calming evening rituals and intuition.",
+            url: `${SITE_URL}/store/`,
+            category: "Ceremonial Cacao",
+            brand: { "@type": "Brand", name: "Vee/Ra Botanical Blends" },
+          },
         },
         {
-          "@type": "Product",
-          "position": 3,
-          "name": "Ritual Roots Coffee Alternative",
-          "description": "Herbal coffee alternative blend with roasted bitter flavors for caffeine and coffee sensitive people",
-          "url": "https://vee-ra.netlify.app/store#ritual-roots",
-          "category": "Coffee Alternative"
-        }
-      ]
-    }
-  };
+          "@type": "ListItem",
+          position: 3,
+          item: {
+            "@type": "Product",
+            name: "Ritual Roots Coffee Alternative",
+            description:
+              "Grounding herbal coffee alternative with roasted bitter flavours for caffeine and coffee sensitive people.",
+            url: `${SITE_URL}/store/`,
+            category: "Coffee Alternative",
+            brand: { "@type": "Brand", name: "Vee/Ra Botanical Blends" },
+          },
+        },
+      ],
+    },
+  ];
 
   return (
     <Layout>
-      <SEO 
-        title="Premium Cacao Blends & Coffee Alternatives | Vee/Ra Botanical Wellness"
-        description="Discover premium ceremonial cacao blends and coffee alternative herbal wellness products. Expertly crafted cacao ceremonies, ceremonial grade cacao, and natural coffee substitutes for health and inner harmony."
-        keywords="ceremonial cacao, ceremonial grade cacao, cacao ceremonies, cacao blend, ceremonial cacao blend, cacao wellness, cacao ritual, sacred cacao, medicinal cacao, coffee alternative, herbal coffee substitute, caffeine free coffee, coffee sensitive, botanical wellness, health supplements, longevity"
-        image="/static/og-image.png"
-        canonical="https://veera.co.za"
+      <SEO
+        title="Ceremonial Cacao Blends & Coffee Alternatives"
+        description="Discover premium ceremonial cacao blends, cacao ceremony rituals and natural coffee alternatives crafted in South Africa for health, longevity, and inner harmony."
+        keywords="ceremonial cacao, ceremonial grade cacao, cacao ceremonies, cacao blend, cacao wellness, cacao ritual, sacred cacao, coffee alternative, herbal coffee substitute, caffeine free coffee, botanical wellness, South Africa"
         structuredData={structuredData}
       />
       <Hero />

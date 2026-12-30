@@ -8,6 +8,32 @@ import React from "react"
 import PropTypes from "prop-types"
 import { Helmet } from "react-helmet"
 import { useStaticQuery, graphql } from "gatsby"
+import { useLocation } from "@reach/router"
+
+const normalizePath = (pathname = "/") => {
+  if (!pathname || pathname === "/") return "/"
+  // Keep file paths (e.g. /404.html) as-is
+  if (/\.[a-z0-9]+$/i.test(pathname)) return pathname
+  return pathname.endsWith("/") ? pathname : `${pathname}/`
+}
+
+const absoluteUrl = (url, siteUrl) => {
+  if (!url) return undefined
+  if (/^https?:\/\//i.test(url)) return url
+  if (url.startsWith("//")) return `https:${url}`
+  return `${siteUrl.replace(/\/$/, "")}${url.startsWith("/") ? "" : "/"}${url}`
+}
+
+const normalizeCanonical = (url) => {
+  try {
+    const parsed = new URL(url)
+    parsed.pathname = normalizePath(parsed.pathname)
+    parsed.hash = ""
+    return parsed.toString()
+  } catch (e) {
+    return url
+  }
+}
 
 function SEO({
   title,
@@ -19,6 +45,12 @@ function SEO({
   canonical = null,
   keywords = null,
   structuredData = null,
+  noindex = false,
+  publishedTime = null,
+  modifiedTime = null,
+  authorName = null,
+  section = null,
+  tags = null,
 }) {
   const { site } = useStaticQuery(
     graphql`
@@ -29,46 +61,97 @@ function SEO({
             description
             author
             siteUrl
+            ogImage
+            instagram
+            email
           }
         }
       }
     `
   )
 
+  let pathname = "/"
+  try {
+    const location = useLocation()
+    if (location && location.pathname) pathname = location.pathname
+  } catch (e) {
+    pathname = "/"
+  }
+
   const {
     title: siteTitle,
     description: siteDescription,
     author,
     siteUrl,
+    ogImage,
+    instagram,
+    email,
   } = site.siteMetadata
 
   const metaDescription = description || siteDescription
 
-  const metaImage = image
-    ? image.startsWith("http")
-      ? image
-      : `${siteUrl}${image}`
-    : null
+  const resolvedImage = image || ogImage
+  const metaImage = resolvedImage ? absoluteUrl(resolvedImage, siteUrl) : null
+  const isDefaultImage = !image || resolvedImage === ogImage
 
-  const canonicalUrl = canonical || siteUrl
+  const canonicalUrl = normalizeCanonical(
+    canonical || `${siteUrl.replace(/\/$/, "")}${normalizePath(pathname)}`
+  )
+
+  const logoUrl = absoluteUrl("/logo.png", siteUrl)
 
   /**
    * Default Organization schema
-   * Always included unless explicitly overridden
+   * Always included unless the page provides its own Organization schema
    */
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${siteUrl}/#organization`,
     name: siteTitle,
-    url: siteUrl,
+    url: `${siteUrl}/`,
     logo: {
       "@type": "ImageObject",
-      url: `${siteUrl}/logo.png`,
+      url: logoUrl,
+      width: 512,
+      height: 512,
     },
+    image: logoUrl,
     description: siteDescription,
-    sameAs: [
-      "https://instagram.com/veera_cacao",
-    ],
+    email: email || undefined,
+    founder: {
+      "@type": "Person",
+      name: "Matthew Gabriel",
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Cottage 4, Winford Farm, 226 Red Hill Road",
+      addressLocality: "Cape Point",
+      postalCode: "7975",
+      addressRegion: "Western Cape",
+      addressCountry: "ZA",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: email || undefined,
+      areaServed: "ZA",
+      availableLanguage: ["en"],
+    },
+    sameAs: instagram ? [instagram] : [],
+  }
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: `${siteUrl}/`,
+    name: siteTitle,
+    description: siteDescription,
+    inLanguage: "en",
+    publisher: {
+      "@id": `${siteUrl}/#organization`,
+    },
   }
 
   /**
@@ -81,13 +164,29 @@ function SEO({
       : [structuredData]
     : []
 
-  const finalSchemas = [organizationSchema, ...schemaArray]
+  const hasOrganizationSchema = schemaArray.some(
+    (schema) => schema && schema["@type"] === "Organization"
+  )
+  const hasWebsiteSchema = schemaArray.some(
+    (schema) => schema && schema["@type"] === "WebSite"
+  )
+
+  const finalSchemas = [
+    ...(hasOrganizationSchema ? [] : [organizationSchema]),
+    ...(hasWebsiteSchema ? [] : [websiteSchema]),
+    ...schemaArray,
+  ].filter(Boolean)
+
+  const finalTitle = title
+    ? title.includes(siteTitle)
+      ? title
+      : `${title} | ${siteTitle}`
+    : siteTitle
 
   return (
     <Helmet
       htmlAttributes={{ lang }}
-      title={title}
-      titleTemplate={`%s | ${siteTitle}`}
+      title={finalTitle}
       link={[
         {
           rel: "canonical",
@@ -106,13 +205,15 @@ function SEO({
         },
         {
           name: "robots",
-          content:
-            "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+          content: noindex
+            ? "noindex, nofollow"
+            : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
         },
         {
           name: "googlebot",
-          content:
-            "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+          content: noindex
+            ? "noindex, nofollow"
+            : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
         },
 
         // Optional keywords (legacy / non-Google)
@@ -120,7 +221,7 @@ function SEO({
           ? [
               {
                 name: "keywords",
-                content: keywords || "botanical blends, health, longevity, wellness, natural supplements, herbal medicine, vitality, inner harmony",
+                content: keywords,
               },
             ]
           : []),
@@ -128,7 +229,7 @@ function SEO({
         // Open Graph
         {
           property: "og:title",
-          content: title,
+          content: finalTitle,
         },
         {
           property: "og:description",
@@ -148,7 +249,7 @@ function SEO({
         },
         {
           property: "og:locale",
-          content: "en_US",
+          content: "en_ZA",
         },
         ...(metaImage
           ? [
@@ -157,13 +258,55 @@ function SEO({
                 content: metaImage,
               },
               {
-                property: "og:image:width",
-                content: "1200",
+                property: "og:image:alt",
+                content: title || siteTitle,
               },
-              {
-                property: "og:image:height",
-                content: "630",
-              },
+              ...(isDefaultImage
+                ? [
+                    {
+                      property: "og:image:width",
+                      content: "1200",
+                    },
+                    {
+                      property: "og:image:height",
+                      content: "630",
+                    },
+                  ]
+                : []),
+            ]
+          : []),
+
+        // Article metadata
+        ...(article
+          ? [
+              ...(publishedTime
+                ? [
+                    {
+                      property: "article:published_time",
+                      content: publishedTime,
+                    },
+                  ]
+                : []),
+              ...(modifiedTime
+                ? [
+                    {
+                      property: "article:modified_time",
+                      content: modifiedTime,
+                    },
+                  ]
+                : []),
+              ...(authorName
+                ? [{ property: "article:author", content: authorName }]
+                : []),
+              ...(section
+                ? [{ property: "article:section", content: section }]
+                : []),
+              ...(tags && tags.length
+                ? tags.map((tag) => ({
+                    property: "article:tag",
+                    content: tag,
+                  }))
+                : []),
             ]
           : []),
 
@@ -174,25 +317,33 @@ function SEO({
         },
         {
           name: "twitter:title",
-          content: title,
+          content: finalTitle,
         },
         {
           name: "twitter:description",
           content: metaDescription,
         },
-        {
-          name: "twitter:creator",
-          content: author,
-        },
-        {
-          name: "twitter:site",
-          content: author,
-        },
+        ...(instagram
+          ? [
+              {
+                name: "twitter:site",
+                content: "@veera_cacao",
+              },
+              {
+                name: "twitter:creator",
+                content: "@veera_cacao",
+              },
+            ]
+          : []),
         ...(metaImage
           ? [
               {
                 name: "twitter:image",
                 content: metaImage,
+              },
+              {
+                name: "twitter:image:alt",
+                content: title || siteTitle,
               },
             ]
           : []),
@@ -222,7 +373,7 @@ function SEO({
           key={`schema-${index}`}
           type="application/ld+json"
         >
-          {JSON.stringify(schema)}
+          {JSON.stringify(schema).replace(/</g, "\\u003c")}
         </script>
       ))}
     </Helmet>
@@ -230,7 +381,7 @@ function SEO({
 }
 
 SEO.propTypes = {
-  title: PropTypes.string.isRequired,
+  title: PropTypes.string,
   description: PropTypes.string,
   lang: PropTypes.string,
   meta: PropTypes.arrayOf(PropTypes.object),
@@ -238,10 +389,13 @@ SEO.propTypes = {
   article: PropTypes.bool,
   canonical: PropTypes.string,
   keywords: PropTypes.string,
-  structuredData: PropTypes.oneOfType([
-    PropTypes.object,
-    PropTypes.array,
-  ]),
+  structuredData: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
+  noindex: PropTypes.bool,
+  publishedTime: PropTypes.string,
+  modifiedTime: PropTypes.string,
+  authorName: PropTypes.string,
+  section: PropTypes.string,
+  tags: PropTypes.arrayOf(PropTypes.string),
 }
 
 export default SEO

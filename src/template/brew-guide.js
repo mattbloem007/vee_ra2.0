@@ -3,11 +3,53 @@ import { graphql, Link } from 'gatsby';
 import Layout from '../components/layout';
 import SEO from '../components/seo';
 import { useBrewGuide } from '../context/BrewGuideContext';
+import { buildBreadcrumbSchema, truncate } from '../utils/schemaBuilders';
 
 const BrewGuideTemplate = ({ data, pageContext }) => {
   const { markdownRemark: post } = data;
   const { frontmatter, html } = post;
   const { setLastVisitedFromVideoGuide } = useBrewGuide();
+  const siteUrl = data.site.siteMetadata.siteUrl.replace(/\/$/, '');
+  const siteName = data.site.siteMetadata.title;
+  const guidePath = `/brew-guides/${post.fields?.slug || pageContext.slug}/`;
+  const guideUrl = `${siteUrl}${guidePath}`;
+  const seoDescription = truncate(
+    frontmatter.description ||
+      `Learn how to brew your Vee/Ra botanical blends with the ${frontmatter.title} method. Expert step-by-step brewing instructions and tips.`,
+    160
+  );
+  const brewSchemas = [
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "@id": `${guideUrl}#howto`,
+      name: `${frontmatter.title} – Vee/Ra Brew Guide`,
+      description: seoDescription,
+      url: guideUrl,
+      ...(frontmatter.steps && frontmatter.steps.length
+        ? {
+            step: frontmatter.steps.map((step, index) => ({
+              "@type": "HowToStep",
+              position: index + 1,
+              text: step,
+            })),
+          }
+        : {}),
+      publisher: {
+        "@type": "Organization",
+        name: siteName,
+        logo: { "@type": "ImageObject", url: `${siteUrl}/logo.png` },
+      },
+    },
+    buildBreadcrumbSchema(
+      [
+        { name: 'Home', url: '/' },
+        { name: 'Brew Guides', url: '/brew-guides/' },
+        { name: frontmatter.title, url: guidePath },
+      ],
+      siteUrl
+    ),
+  ].filter(Boolean);
 
   // Get the brew guide data from the markdown frontmatter
   const brewGuide = {
@@ -51,9 +93,11 @@ const BrewGuideTemplate = ({ data, pageContext }) => {
 
   return (
     <Layout>
-      <SEO 
-        title={`${brewGuide.title} - Vee/Ra Brew Guide`}
-        description={`Learn how to brew your Vee/Ra botanical blends with the ${brewGuide.title.toLowerCase()}. Expert brewing instructions and tips.`}
+      <SEO
+        title={`${brewGuide.title} – Vee/Ra Brew Guide`}
+        description={seoDescription}
+        keywords={`${frontmatter.title}, brew guide, Vee/Ra, ceremonial cacao, coffee alternative, how to brew`}
+        structuredData={brewSchemas}
       />
       
       <div className="brew-guide-page">
@@ -143,7 +187,16 @@ const BrewGuideTemplate = ({ data, pageContext }) => {
 
 export const query = graphql`
   query BrewGuideBySlug($slug: String!) {
+    site {
+      siteMetadata {
+        title
+        siteUrl
+      }
+    }
     markdownRemark(frontmatter: { slug: { eq: $slug } }) {
+      fields {
+        slug
+      }
       html
       frontmatter {
         title

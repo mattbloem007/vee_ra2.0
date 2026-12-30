@@ -40,7 +40,7 @@ const CartPage = () => {
   if (loading) {
     return (
       <>
-        <SEO title="Cart" />
+        <SEO title="Shopping Cart" noindex description="Your Vee/Ra shopping cart." />
         <h1>Cart</h1>
         <p>Loading...</p>
       </>
@@ -50,7 +50,7 @@ const CartPage = () => {
   if (!cartData || !cartData.lines || cartData.lines.edges.length === 0) {
     return (
       <div className="rn-portfolio-area pt--200 pb--150 bg-color-white portfolio-style-1">
-        <SEO title="Cart" />
+        <SEO title="Shopping Cart" noindex description="Your Vee/Ra shopping cart." />
         <h1>Cart</h1>
         <p>Your shopping cart is empty.</p>
       </div>
@@ -105,7 +105,7 @@ const CartPage = () => {
 
   return (
     <div className="rn-portfolio-area pt--200 pb--150 bg-color-white portfolio-style-1">
-      <SEO title="Cart" />
+      <SEO title="Shopping Cart" noindex description="Your Vee/Ra shopping cart." />
       <h1>Cart</h1>
       {lines.edges.map(({ node: item }) => (
         <React.Fragment key={item.id}>

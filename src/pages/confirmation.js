@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStaticQuery, graphql } from "gatsby";
 import Layout from "../components/layout";
+import SEO from "../components/seo";
 import { FaShoppingBag, } from "react-icons/fa";
 
 
@@ -10,7 +11,8 @@ const Confirmation = (props, {data}) => {
     let order = orderReceipt ? JSON.parse(orderReceipt) : {}
     console.log("order", order)
     return (
-        <>
+        <Layout>
+        <SEO title="Order Confirmed" noindex description="Thank you for your order from Vee/Ra Botanical Blends." />
         <div className="rn-post-list-page rn-section-gap bg-color-white">
             <div className="container">
                 <div className="col-lg-12">
@@ -44,7 +46,7 @@ const Confirmation = (props, {data}) => {
                 </div>
             </div>
         </div>
-        </>
+        </Layout>
     )
 }
 

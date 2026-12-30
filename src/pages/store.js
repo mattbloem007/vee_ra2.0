@@ -10,13 +10,15 @@ const StorePage = () => {
     "@type": "Store",
     "name": "Vee/Ra Cacao Store",
     "description": "Premium ceremonial cacao blends and coffee alternative herbal wellness products. Shop ceremonial grade cacao, cacao ceremony kits, and wellness supplements.",
-    "url": "https://vee-ra.netlify.app/store",
-    "telephone": "+27-XX-XXX-XXXX",
+    "url": "https://www.veera.co.za/store/",
     "email": "info@veera.co.za",
     "address": {
       "@type": "PostalAddress",
-      "addressCountry": "ZA",
-      "addressRegion": "South Africa"
+      "streetAddress": "Cottage 4, Winford Farm, 226 Red Hill Road",
+      "addressLocality": "Cape Point",
+      "postalCode": "7975",
+      "addressRegion": "Western Cape",
+      "addressCountry": "ZA"
     },
     "openingHours": "Mo-Fr 09:00-17:00",
     "currenciesAccepted": "ZAR",
@@ -42,7 +44,7 @@ const StorePage = () => {
               "@type": "Offer",
               "availability": "https://schema.org/InStock",
               "priceCurrency": "ZAR",
-              "price": "250.00"
+              "url": "https://www.veera.co.za/store/"
             }
           }
         },
@@ -61,7 +63,7 @@ const StorePage = () => {
               "@type": "Offer",
               "availability": "https://schema.org/InStock",
               "priceCurrency": "ZAR",
-              "price": "250.00"
+              "url": "https://www.veera.co.za/store/"
             }
           }
         },
@@ -80,7 +82,7 @@ const StorePage = () => {
               "@type": "Offer",
               "availability": "https://schema.org/InStock",
               "priceCurrency": "ZAR",
-              "price": "250.00"
+              "url": "https://www.veera.co.za/store/"
             }
           }
         }
@@ -111,11 +113,9 @@ const StorePage = () => {
   return (
     <Layout>
       <SEO 
-        title="Cacao Store | Premium Cacao Blends & Coffee Alternative Products"
+        title="Cacao Store – Ceremonial Cacao Blends & Coffee Alternatives"
         description="Shop premium cacao blends and coffee alternative herbal wellness products. Discover premium cacao, and coffee alternatives for health and ritual."
-        keywords="ceremonial cacao store, cacao blend shop, ceremonial grade cacao, cacao ceremony kit, coffee alternative, herbal coffee substitute, caffeine free coffee, coffee sensitive, botanical wellness store, wellness products"
-        image="https://vee-ra.netlify.app/static/store-og.jpg"
-        canonical="https://vee-ra.netlify.app/store"
+        keywords="ceremonial cacao store, cacao blend shop, ceremonial grade cacao, coffee alternative, herbal coffee substitute, caffeine free coffee, botanical wellness store, South Africa"
         structuredData={structuredData}
       />
       

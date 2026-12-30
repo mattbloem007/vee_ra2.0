@@ -127,8 +127,10 @@ const AboutPage = () => {
     "@type": "Organization",
     "name": "Vee/Ra Botanical Blends",
     "description": "Premium cacao brand dedicated to crafting pure cacao blends for wellness, ritual, and inner harmony. Specialising in pure cacao and botanical wellness.",
-    "url": "https://vee-ra.netlify.app",
-    "logo": "https://vee-ra.netlify.app/static/logo.png",
+    "url": "https://www.veera.co.za/",
+    "@id": "https://www.veera.co.za/#organization",
+    "logo": "https://www.veera.co.za/logo.png",
+    "image": "https://www.veera.co.za/logo.png",
     "foundingDate": "2023",
     "founder": {
       "@type": "Person",
@@ -175,11 +177,9 @@ const AboutPage = () => {
   return (
     <Layout>
       <SEO 
-        title="About Vee/Ra | Cacao Revolution"
+        title="About Us – Our Cacao Story"
         description="Learn about Vee/Ra's journey in cacao. Discover our mission to bring premium cacao blends and ancient cacao wisdom to modern wellness practices."
         keywords="about Vee/Ra cacao, ceremonial cacao heritage, cacao brand story, ceremonial cacao mission, cacao wellness company, Matthew Gabriel cacao, ceremonial cacao south africa"
-        image="https://vee-ra.netlify.app/static/about-og.jpg"
-        canonical="https://vee-ra.netlify.app/about"
         structuredData={structuredData}
       />
       

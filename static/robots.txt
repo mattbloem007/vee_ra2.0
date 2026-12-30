@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /cart
+Disallow: /confirmation
+Disallow: /api/
+
+Sitemap: https://www.veera.co.za/sitemap-index.xml

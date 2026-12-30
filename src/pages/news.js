@@ -3,6 +3,7 @@ import { graphql, Link } from 'gatsby';
 import { GatsbyImage } from 'gatsby-plugin-image';
 import Layout from '../components/layout';
 import SEO from '../components/seo';
+import { slugify } from '../utils/utilityFunctions';
 
 const NewsPage = ({ data }) => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -71,9 +72,38 @@ const NewsPage = ({ data }) => {
     setSortBy('date');
   };
 
+  const siteUrl = 'https://www.veera.co.za';
+  const newsSchemas = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${siteUrl}/news/#webpage`,
+      url: `${siteUrl}/news/`,
+      name: "News & Insights | Vee/Ra Botanical Blends",
+      description:
+        "Articles on ceremonial cacao, coffee alternatives, botanical wellness, recipes, brew guides and rituals from Vee/Ra Botanical Blends.",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      inLanguage: "en",
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: allPosts.map((post, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `${siteUrl}/news/${slugify(post.slug)}/`,
+          name: post.title,
+        })),
+      },
+    },
+  ];
+
   return (
     <Layout>
-      <SEO title="News & Insights - Vee/Ra Decadent Botanical Blends" />
+      <SEO
+        title="News & Insights – Cacao & Botanical Wellness Journal"
+        description="Explore Vee/Ra articles on ceremonial cacao, herbal coffee alternatives, caffeine-free living, brew guides, recipes and everyday wellness rituals."
+        keywords="ceremonial cacao articles, cacao benefits, coffee alternative, herbal wellness blog, brew guides, Vee/Ra news"
+        structuredData={newsSchemas}
+      />
       
       <div className="news-page">
         <div className="container">

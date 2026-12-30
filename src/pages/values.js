@@ -91,10 +91,11 @@ const ValuesPage = () => {
   // Structured data for values page
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Vee/Ra Botanical Blends",
+    "@type": "WebPage",
+    "name": "Our Values | Vee/Ra Botanical Blends",
     "description": "Our core values and principles that guide every decision we make and every blend we create. Discover what drives Vee/Ra's commitment to quality, consciousness, and nature.",
-    "url": "https://vee-ra.netlify.app",
+    "url": "https://www.veera.co.za/values/",
+    "@id": "https://www.veera.co.za/values/#webpage",
     "values": [
       "Quality & Potency",
       "Lifestyle & Ritual", 
@@ -106,11 +107,9 @@ const ValuesPage = () => {
   return (
     <Layout>
       <SEO 
-        title="Our Values | Vee/Ra Botanical Blends"
+        title="Our Values"
         description="Discover the core values and principles that guide Vee/Ra. From quality and potency to consciousness and nature, learn what drives our commitment to botanical wellness."
         keywords="Vee/Ra values, botanical wellness values, conscious consumption, ethical sourcing, regenerative practices, cacao values, wellness principles"
-        image="https://vee-ra.netlify.app/static/values-og.jpg"
-        canonical="https://vee-ra.netlify.app/values"
         structuredData={structuredData}
       />
       

@@ -18,7 +18,7 @@ const options = {
         <div className="blog-image">
           <GatsbyImage 
             image={node.data.target.gatsbyImageData} 
-            alt={node.data.target.title}
+            alt={node.data.target.title || "Vee/Ra botanical blend image"}
             loading="lazy"
             placeholder="blurred"
             formats={['auto', 'webp', 'avif']}

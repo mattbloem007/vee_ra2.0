@@ -3,9 +3,15 @@ require("dotenv").config();
 module.exports = {
   siteMetadata: {
     title: `Vee/Ra Botanical Blends`,
-    description: `Health and longevity brand dedicated to helping you cultivate inner harmony and vitality.`,
+    shortName: `Vee/Ra`,
+    description: `Premium ceremonial cacao blends and herbal coffee alternatives crafted in South Africa for wellness, ritual, and inner harmony.`,
     author: `Matthew Gabriel`,
-    siteUrl: "https://vee-ra.netlify.app",
+    siteUrl: "https://www.veera.co.za",
+    siteLanguage: `en`,
+    logo: `/logo.png`,
+    ogImage: `/og-image.png`,
+    instagram: `https://instagram.com/veera_cacao`,
+    email: `info@veera.co.za`,
     getform_url: "https://getform.io/f/7a6695a7-c8e3-442c-bc2f-d46d3b9a535e",
   },
 
@@ -78,13 +84,22 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `gatsby-starter-default`,
-        short_name: `starter`,
+        name: `Vee/Ra Botanical Blends`,
+        short_name: `Vee/Ra`,
+        description: `Premium ceremonial cacao blends and herbal coffee alternatives for wellness, ritual, and inner harmony.`,
+        lang: `en`,
         start_url: `/`,
-        background_color: `#663399`,
-        theme_color: `#663399`,
-        display: `minimal-ui`,
+        background_color: `#14120f`,
+        theme_color: `#A78035`,
+        display: `standalone`,
         icon: `src/data/images/Final-Logo-PNGs/Gold/Ra-Logo-28.png`, // This path is relative to the root of the site.
+      },
+    },
+    {
+      resolve: `gatsby-plugin-sitemap`,
+      options: {
+        excludes: [`/cart*`, `/confirmation*`, `/404*`, `/dev-404-page*`],
+        createLinkInHead: true,
       },
     },
     // {

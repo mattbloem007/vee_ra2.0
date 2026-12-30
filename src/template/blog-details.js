@@ -6,7 +6,11 @@ import SEO from '../components/seo';
 import {
   buildBlogPostingSchema,
   buildFaqSchema,
+  buildBreadcrumbSchema,
+  richTextToPlain,
+  truncate,
 } from "../utils/schemaBuilders"
+import { slugify } from "../utils/utilityFunctions"
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import { BLOCKS, MARKS } from "@contentful/rich-text-types";
 
@@ -22,7 +26,7 @@ const options = {
     [BLOCKS.EMBEDDED_ASSET]: node => {
       return (
         <div className="blog-image">
-          <GatsbyImage image={node.data.target.gatsbyImageData} alt={node.data.target.title} />
+          <GatsbyImage image={node.data.target.gatsbyImageData} alt={node.data.target.title || "Vee/Ra botanical blend image"} />
         </div>
       );
     },
@@ -31,33 +35,53 @@ const options = {
 
 const BlogDetails = ({ data, pageContext }) => {
   const post = data.contentfulBlogPost;
-  const siteUrl = data.site.siteMetadata.siteUrl
+  const siteUrl = data.site.siteMetadata.siteUrl.replace(/\/$/, "")
   const siteName = data.site.siteMetadata.title
+  const postSlug = slugify(post.slug)
+  const postPath = `/news/${postSlug}/`
+  const postUrl = `${siteUrl}${postPath}`
+  const plainExcerpt = truncate(richTextToPlain(post.excerpt?.raw), 160)
+  const seoImage = post.image?.file?.url
+    ? `https:${post.image.file.url}`
+    : post.image?.gatsbyImageData?.images?.fallback?.src
 
   const blogPostingSchema = buildBlogPostingSchema({
     post,
     siteUrl,
     siteName,
     logoUrl: `${siteUrl}/logo.png`,
+    url: postUrl,
   })
 
   const faqSchema = buildFaqSchema(post.faqs)
 
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: "Home", url: "/" },
+      { name: "News", url: "/news/" },
+      { name: post.title, url: postPath },
+    ],
+    siteUrl
+  )
+
   const schemas = [
     blogPostingSchema,
     faqSchema,
+    breadcrumbSchema,
   ].filter(Boolean) // removes nulls safely
-
-  console.log(("POST", post))
 
   return (
     <Layout>
       <SEO
         title={post.title}
-        description={post.excerpt.raw}
-        image={post.image?.file?.url}
-        canonical={`${siteUrl}/${post.slug}`}
+        description={plainExcerpt}
+        image={seoImage}
+        canonical={postUrl}
         article
+        publishedTime={post.datePublished || post.createdAt}
+        modifiedTime={post.dateModified || post.datePublished || post.createdAt}
+        authorName={post.author?.name}
+        section={post.category?.category}
         structuredData={schemas}
       />
       <article className="blog-post">
@@ -158,8 +182,14 @@ query blogDetailsQuery ($slug: String!) {
       slug
       createdAt
       image {
+        file {
+          url
+        }
         gatsbyImageData
         title
+      }
+      category {
+        category
       }
       body {
         raw

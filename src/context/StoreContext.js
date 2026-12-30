@@ -459,7 +459,7 @@ const createCheckoutUrl = async () => {
     const checkoutUrl = response.cartBuyerIdentityUpdate.cart.checkoutUrl;
 
     if (checkoutUrl) {
-      const returnUrl = encodeURIComponent("https://veera.co.za/cart?checkout=success");
+      const returnUrl = encodeURIComponent("https://www.veera.co.za/cart/?checkout=success");
       const finalCheckoutUrl = `${checkoutUrl}&return_to=${returnUrl}`;
       console.log("Checkout URL:", finalCheckoutUrl);
       return finalCheckoutUrl;

@@ -1,14 +1,61 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { graphql, Link } from "gatsby";
+import { graphql, Link, useStaticQuery } from "gatsby";
 import Layout from "../components/layout";
+import SEO from "../components/seo";
 import { GatsbyImage } from "gatsby-plugin-image";
 import { useStore } from "../context/StoreContext";
 import ProductAccordion from "../components/modern/ProductAccordion";
 import { getProductData } from "../data/products";
-import { formatPrice } from "../utils/utilityFunctions";
+import { formatPrice, slugify } from "../utils/utilityFunctions";
+import { buildProductSchema, buildBreadcrumbSchema, truncate, absoluteUrl } from "../utils/schemaBuilders";
 
 const Product = (props) => {
     const data = props.data;
+    const { site } = useStaticQuery(graphql`
+        query ProductSiteMetaQuery {
+            site {
+                siteMetadata {
+                    title
+                    siteUrl
+                }
+            }
+        }
+    `);
+    const siteUrl = site.siteMetadata.siteUrl.replace(/\/$/, '');
+    const siteName = site.siteMetadata.title;
+
+    // SEO metadata for this product
+    const seoTitleParts = (() => {
+        const parts = (data.shopifyProduct.title || '').split('-').map(p => p.trim()).filter(Boolean);
+        return parts.length >= 2
+            ? { title: parts[0], subtitle: parts.slice(1).join(' - ') }
+            : { title: data.shopifyProduct.title, subtitle: '' };
+    })();
+    const seoTitle = seoTitleParts.subtitle
+        ? `${seoTitleParts.title} – ${seoTitleParts.subtitle}`
+        : seoTitleParts.title;
+    const seoDescription = data.shopifyProduct.descriptionHtml
+        ? truncate(data.shopifyProduct.descriptionHtml.replace(/<[^>]*>/g, ' '), 160)
+        : `Shop ${seoTitleParts.title} by Vee/Ra Botanical Blends – premium botanical blends crafted in South Africa for wellness, ritual and inner harmony.`;
+    const productPath = `/store/${slugify(data.shopifyProduct.title)}/`;
+    const productUrl = absoluteUrl(productPath, siteUrl);
+    const seoImage = data.shopifyProduct.featuredImage?.gatsbyImageData?.images?.fallback?.src;
+    const productSchemas = [
+        buildProductSchema({
+            product: data.shopifyProduct,
+            url: productUrl,
+            siteUrl,
+            siteName,
+        }),
+        buildBreadcrumbSchema(
+            [
+                { name: 'Home', url: '/' },
+                { name: 'Store', url: '/store/' },
+                { name: seoTitleParts.title, url: productPath },
+            ],
+            siteUrl
+        ),
+    ].filter(Boolean);
     const [selectedVariant, setSelectedVariant] = useState(null);
     const [quantity, setQuantity] = useState(1);
     // Multi-variant functionality - commented out for now
@@ -289,6 +336,13 @@ const Product = (props) => {
 
     return (
         <Layout>
+            <SEO
+                title={seoTitle}
+                description={seoDescription}
+                image={seoImage}
+                keywords={`${seoTitleParts.title}, Vee/Ra, ceremonial cacao, botanical blend, coffee alternative, South Africa`}
+                structuredData={productSchemas}
+            />
             <div className="product-page">
                 <div className="container">
                     {/* Breadcrumb */}
@@ -598,6 +652,7 @@ export const query = graphql`
             handle
             descriptionHtml
             storefrontId
+            shopifyId
             id
             featuredImage {
                 gatsbyImageData

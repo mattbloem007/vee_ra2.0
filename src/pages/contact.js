@@ -11,13 +11,17 @@ const ContactPage = () => {
     "@type": "LocalBusiness",
     "name": "Vee/Ra Botanical Blends",
     "description": "Premium health and longevity brand offering botanical blends and natural supplements",
-    "url": "https://vee-ra.netlify.app",
-    "telephone": "+27-XX-XXX-XXXX",
+    "url": "https://www.veera.co.za/contact/",
+    "@id": "https://www.veera.co.za/#localbusiness",
+    "image": "https://www.veera.co.za/logo.png",
     "email": "info@veera.co.za",
     "address": {
       "@type": "PostalAddress",
-      "addressCountry": "ZA",
-      "addressRegion": "South Africa"
+      "streetAddress": "Cottage 4, Winford Farm, 226 Red Hill Road",
+      "addressLocality": "Cape Point",
+      "postalCode": "7975",
+      "addressRegion": "Western Cape",
+      "addressCountry": "ZA"
     },
     "sameAs": [
       "https://instagram.com/veera_cacao"
@@ -31,11 +35,9 @@ const ContactPage = () => {
   return (
     <Layout>
       <SEO 
-        title="Contact Us | Vee/Ra Botanical Blends"
+        title="Contact Us"
         description="Get in touch with Vee/Ra Botanical Blends. We're here to help you with questions about our premium botanical blends and wellness solutions."
         keywords="contact Vee/Ra, botanical blends support, wellness consultation, health supplements help, customer service"
-        image="https://vee-ra.netlify.app/static/contact-og.jpg"
-        canonical="https://vee-ra.netlify.app/contact"
         structuredData={structuredData}
       />
       

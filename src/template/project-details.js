@@ -2,6 +2,9 @@ import React from 'react';
 import { graphql, Link, navigate } from 'gatsby';
 import { GatsbyImage } from 'gatsby-plugin-image';
 import Layout from "../components/layout";
+import SEO from "../components/seo";
+import { buildBreadcrumbSchema, richTextToPlain, truncate, absoluteUrl } from "../utils/schemaBuilders";
+import { slugify } from "../utils/utilityFunctions";
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import { BLOCKS, MARKS } from "@contentful/rich-text-types";
 
@@ -17,7 +20,7 @@ const options = {
     [BLOCKS.EMBEDDED_ASSET]: node => {
       return (
         <div className="project-image">
-          <GatsbyImage image={node.data.target.gatsbyImageData} alt={node.data.target.title} />
+          <GatsbyImage image={node.data.target.gatsbyImageData} alt={node.data.target.title || "Vee/Ra botanical blend image"} />
         </div>
       );
     },
@@ -26,28 +29,62 @@ const options = {
 
 const ProjectDetails = ({ data }) => {
   const project = data.contentfulProjects;
-
-  console.log(("PROJECT", project))
+  const siteUrl = data.site.siteMetadata.siteUrl.replace(/\/$/, "");
+  const siteName = data.site.siteMetadata.title;
+  const projectPath = `/project/${slugify(project.name)}/`;
+  const projectUrl = absoluteUrl(projectPath, siteUrl);
+  const seoTitle = project.title || project.name;
+  const plainBody = truncate(richTextToPlain(project.body?.raw), 160);
+  const seoDescription = plainBody && plainBody.length > 20
+    ? plainBody
+    : `${seoTitle} by Vee/Ra Botanical Blends – premium botanical blends for wellness, ritual and inner harmony.`;
+  const seoImage = project.featuredImage?.gatsbyImageData?.images?.fallback?.src;
+  const schemas = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${projectUrl}#webpage`,
+      url: projectUrl,
+      name: seoTitle,
+      description: seoDescription,
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      image: absoluteUrl(seoImage, siteUrl),
+    },
+    buildBreadcrumbSchema(
+      [
+        { name: "Home", url: "/" },
+        { name: "Store", url: "/store/" },
+        { name: seoTitle, url: projectPath },
+      ],
+      siteUrl
+    ),
+  ].filter(Boolean);
   
   const handleBuyNow = () => {
     if (project.title === "Moon Mylk") {
-      navigate("/store/Moon%20Mylk%20-%20Gaba%20Food%20Supplement/");
+      navigate(`/store/${slugify("Moon Mylk - Gaba Food Supplement")}/`);
     } else if (project.title === "Mood Magick") {
-      navigate("/store/Mood%20Magick%20-%20Raw%20Cacao%20Drink/");
+      navigate(`/store/${slugify("Mood Magick - Raw Cacao Drink")}/`);
     } else if (project.title === "Ritual Roots") {
-      navigate("/store/Ritual%20Roots%20-%20Immunity%20Booster%20Drink/");
+      navigate(`/store/${slugify("Ritual Roots - Immunity Booster Drink")}/`);
     }
   };
 
   return (
     <Layout>
+      <SEO
+        title={seoTitle}
+        description={seoDescription}
+        image={seoImage}
+        structuredData={schemas}
+      />
       <div className="project-page">
         <div className="container">
           {/* Breadcrumb */}
           <nav className="breadcrumb">
             <Link to="/" className="breadcrumb__link">Home</Link>
             <span className="breadcrumb__separator">/</span>
-            <Link to="/projects" className="breadcrumb__link">Projects</Link>
+            <Link to="/store" className="breadcrumb__link">Store</Link>
             <span className="breadcrumb__separator">/</span>
             <span className="breadcrumb__current">{project.title}</span>
           </nav>
@@ -106,6 +143,12 @@ const ProjectDetails = ({ data }) => {
 
 export const query = graphql `
 query ProjectQuery($name: String!) {
+  site {
+    siteMetadata {
+      title
+      siteUrl
+    }
+  }
   contentfulProjects (name: { eq: $name } ) {
             id
             name
