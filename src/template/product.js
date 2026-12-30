@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { graphql, Link, useStaticQuery } from "gatsby";
+import { graphql, Link } from "gatsby";
 import Layout from "../components/layout";
 import SEO from "../components/seo";
 import { GatsbyImage } from "gatsby-plugin-image";
@@ -11,18 +11,8 @@ import { buildProductSchema, buildBreadcrumbSchema, truncate, absoluteUrl } from
 
 const Product = (props) => {
     const data = props.data;
-    const { site } = useStaticQuery(graphql`
-        query ProductSiteMetaQuery {
-            site {
-                siteMetadata {
-                    title
-                    siteUrl
-                }
-            }
-        }
-    `);
-    const siteUrl = site.siteMetadata.siteUrl.replace(/\/$/, '');
-    const siteName = site.siteMetadata.title;
+    const siteUrl = data.site.siteMetadata.siteUrl.replace(/\/$/, '');
+    const siteName = data.site.siteMetadata.title;
 
     // SEO metadata for this product
     const seoTitleParts = (() => {
@@ -647,6 +637,12 @@ const Product = (props) => {
 
 export const query = graphql`
     query ProductQuery($id: String!) {
+        site {
+            siteMetadata {
+                title
+                siteUrl
+            }
+        }
         shopifyProduct(shopifyId: {eq: $id}) {
             title
             handle
