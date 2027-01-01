@@ -94,7 +94,7 @@ const BlogSection = () => {
             News & Insights
           </h2>
           <p className="blog-section__subtitle">
-            Discover wisdom, rituals, and insights for your journey.
+            Discover stories, recipes, brew guides and everyday rituals.
           </p>
         </div>
         
@@ -108,7 +108,7 @@ const BlogSection = () => {
                 date={blog.node.createdAt}
                 excerpt={blog.node.body?.raw ? 
                   JSON.parse(blog.node.body.raw).content[0]?.content[0]?.value?.substring(0, 120) + '...' : 
-                  'Read our latest insights on sacred rituals and botanical wisdom.'
+                  'Read our latest stories, brew guides and everyday rituals.'
                 }
               />
             </div>

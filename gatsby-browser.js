@@ -31,6 +31,7 @@ export const onClientEntry = () => {
 
 // Scroll to top on route change
 export const onRouteUpdate = () => {
+  if (typeof window !== 'undefined' && window.location.hash) return;
   window.scrollTo(0, 0);
 };
 

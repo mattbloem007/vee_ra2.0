@@ -4,18 +4,18 @@ const Process = () => {
   const steps = [
     {
       number: "01",
-      title: "Choose Your Blend",
-      description: "Select from our signature blends: Mood Magick for energy, Moon Mylk for relaxation, or Ritual Roots for grounding."
+      title: "Find Your Ritual",
+      description: "Choose the blend that suits your moment: Mood Magick for bright, steady energy, Moon Mylk for calm evenings, or Ritual Roots for a grounding coffee alternative."
     },
     {
       number: "02",
-      title: "Prepare with Intention",
-      description: "Prepare your chosen blend with intention and presence, honouring the ancient wisdom of cacao and medicinal plants."
+      title: "Prepare Slowly",
+      description: "Warm your milk or water, add your blend, and take a moment to prepare it with care. Good things shouldn't be rushed."
     },
     {
       number: "03",
       title: "Savour the Moment",
-      description: "Find a quiet space, take a deep breath and slowly sip your blend mindfully, allowing its transformative properties to work their magic."
+      description: "Find a quiet spot, take a breath, and sip slowly. Let your daily cup become a small ritual of returning to yourself."
     }
   ];
 
@@ -23,9 +23,9 @@ const Process = () => {
     <section className="process">
       <div className="container">
         <div className="process__header">
-          <h2 className="process__title">Your Sacred Ritual</h2>
+          <h2 className="process__title">Your Daily Ritual</h2>
           <p className="process__subtitle">
-            Transform your daily practice with our signature botanical blends through intention and presence.
+            A slower, gentler rhythm — one cup at a time.
           </p>
         </div>
         <div className="process__steps">
@@ -44,4 +44,4 @@ const Process = () => {
   );
 };
 
-export default Process; 
+export default Process;

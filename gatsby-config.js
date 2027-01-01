@@ -4,7 +4,7 @@ module.exports = {
   siteMetadata: {
     title: `Vee/Ra Botanical Blends`,
     shortName: `Vee/Ra`,
-    description: `Premium ceremonial cacao blends and herbal coffee alternatives crafted in South Africa for wellness, ritual, and inner harmony.`,
+    description: `Real cacao drinks and botanical blends, slowly crafted by hand in Cape Town. Minimally processed cacao and plant allies for a daily ritual.`,
     author: `Matthew Gabriel`,
     siteUrl: "https://www.veera.co.za",
     siteLanguage: `en`,
@@ -22,13 +22,6 @@ module.exports = {
   plugins: [
     `gatsby-plugin-react-helmet`,
     `gatsby-plugin-netlify`,
-    {
-      resolve: `gatsby-source-open-exchange-rates`,
-      options: {
-        appId: process.env.OPEN_EXCHANGE_RATES_APP_ID,
-        base: "ZAR"
-      }
-    },
     {
       resolve: "gatsby-source-shopify",
       options: {
@@ -86,7 +79,7 @@ module.exports = {
       options: {
         name: `Vee/Ra Botanical Blends`,
         short_name: `Vee/Ra`,
-        description: `Premium ceremonial cacao blends and herbal coffee alternatives for wellness, ritual, and inner harmony.`,
+        description: `Real cacao drinks and botanical blends, slowly crafted by hand in Cape Town. Minimally processed cacao and plant allies for a daily ritual.`,
         lang: `en`,
         start_url: `/`,
         background_color: `#14120f`,

@@ -4,7 +4,7 @@ slug: "froth-action-method-mood-magick"
 date: "2024-08-22"
 category: "brew guides"
 videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE"
-description: "The froth action method creates beautiful, rich froth that enhances the mood-lifting properties of your Mood Magick blend. This technique produces a luxurious, café-style beverage perfect for special moments and rituals."
+description: "The froth action method creates beautiful, rich froth that brings out the rich flavour and froth of your Mood Magick blend. This technique produces a luxurious, café-style beverage perfect for special moments and rituals."
 icon: "../assets/images/brew-methods/mood-magick/froth-action-method-mood-magick.png"
 steps:
   - "Add 1½ - 2 Tbsp (15g) of Mood Magick to a French press or milk frothing plunger"
@@ -17,7 +17,7 @@ products:
 
 # Froth Action Method - Mood Magick
 
-The froth action method creates beautiful, rich froth that enhances the mood-lifting properties of your Mood Magick blend. This technique produces a luxurious, café-style beverage perfect for special moments and rituals.
+The froth action method creates beautiful, rich froth that brings out the rich flavour and froth of your Mood Magick blend. This technique produces a luxurious, café-style beverage perfect for special moments and rituals.
 
 ## What You'll Need
 
@@ -36,7 +36,7 @@ The froth action method creates beautiful, rich froth that enhances the mood-lif
 2. **Add hot water and steep**
    - Pour hot water (180°F/82°C) over the blend
    - Let steep for 2-3 minutes for optimal flavor extraction
-   - Don't use boiling water as it can damage delicate compounds
+   - Don't use boiling water, as it can affect the flavour and texture
 
 3. **Create the froth**
    - Gently press the plunger down

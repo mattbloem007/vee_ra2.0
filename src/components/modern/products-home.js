@@ -2,29 +2,9 @@ import React from 'react';
 import { useStaticQuery, graphql, Link } from 'gatsby';
 import { GatsbyImage } from "gatsby-plugin-image";
 import { slugify, formatPrice } from '../../utils/utilityFunctions';
+import { getProductCopy, splitProductTitle } from '../../data/productCopy';
 
 const ProductsHome = () => {
-  // Function to extract title and subtitle from product title
-  const extractTitleAndSubtitle = (fullTitle) => {
-    if (!fullTitle) return { title: '', subtitle: '' };
-    
-    // Split by dash and trim whitespace
-    const parts = fullTitle.split('-').map(part => part.trim());
-    
-    if (parts.length >= 2) {
-      return {
-        title: parts[0],
-        subtitle: parts.slice(1).join(' - ')
-      };
-    }
-    
-    // If no dash, return the full title as title with no subtitle
-    return {
-      title: fullTitle,
-      subtitle: ''
-    };
-  };
-
   const data = useStaticQuery(graphql`
     query ProductsHomeQuery {
       allShopifyProduct {
@@ -35,6 +15,7 @@ const ProductsHome = () => {
             }
             description
             title
+            handle
             priceRangeV2 {
               maxVariantPrice {
                 amount
@@ -54,43 +35,44 @@ const ProductsHome = () => {
   `);
 
   const products = data.allShopifyProduct.edges;
-  
+
   // Filter for Botanical Blends (Premix Blends) only
   const botanicalBlends = products.filter(({ node }) => {
     const title = node.title.toLowerCase();
-    const isSignatureBlend = ['mood magick', 'moon mylk', 'ritual roots']
-      .some(productName => title.includes(productName));
+    const isSignatureBlend = ['pure cacao', 'mood magick', 'moon mylk', 'ritual roots', 'classic cacao']
+      .some(productName => title.includes(productName) || (node.handle || '').includes(slugify(productName)));
     const hasBlendTag = node.tags && node.tags.some(tag =>
       tag.toLowerCase().includes('blend')
     );
 
     return isSignatureBlend || hasBlendTag;
   });
-  
+
   // Custom sorting function to order products as requested
   const sortProducts = (productList) => {
     const orderMap = {
-      'mood magick': 1,
-      'moon mylk': 2,
-      'ritual roots': 3
+      'pure cacao': 1,
+      'mood magick': 2,
+      'moon mylk': 3,
+      'ritual roots': 4,
+      'classic cacao': 5
     };
-    
+
     return productList.sort((a, b) => {
-      const titleA = a.node.title.toLowerCase();
-      const titleB = b.node.title.toLowerCase();
-      
-      // Check if titles contain our target product names
+      const titleA = `${a.node.title} ${a.node.handle || ''}`.toLowerCase();
+      const titleB = `${b.node.title} ${b.node.handle || ''}`.toLowerCase();
+
       const getOrder = (title) => {
         for (const [key, value] of Object.entries(orderMap)) {
           if (title.includes(key)) return value;
         }
-        return 999; // Default order for other products
+        return 999;
       };
-      
+
       return getOrder(titleA) - getOrder(titleB);
     });
   };
-  
+
   // Sort and limit to 3 products for home page display
   const displayProducts = sortProducts(botanicalBlends).slice(0, 3);
 
@@ -108,29 +90,32 @@ const ProductsHome = () => {
         <div className="products__header">
           <h2 className="products__title">Botanical Blends</h2>
           <p className="products__subtitle">
-            Our signature cacao and coffee alternatives crafted for wellness and ritual
+            Real cacao drinks and plant allies, slowly blended by hand in Cape Town
           </p>
         </div>
         <div className="products__grid">
           {displayProducts.map(({ node }) => {
-            const { title, subtitle } = extractTitleAndSubtitle(node.title);
+            const copy = getProductCopy(node.handle) || getProductCopy(node.title);
+            const fallback = splitProductTitle(node.title);
+            const title = copy?.name || fallback.title;
+            const subtitle = copy?.subtitle || fallback.subtitle;
             return (
               <div key={node.shopifyId} className="product-card">
                 <Link to={`/store/${slugify(node.title)}`} className="product-card__link">
                   <div className="product-card__image">
-                    <GatsbyImage 
+                    <GatsbyImage
                       image={node.featuredImage.gatsbyImageData}
-                      alt={node.title}
+                      alt={`${title} by Vee/Ra Botanical Blends`}
                       className="product-card__img"
                     />
                   </div>
-                                     <div className="product-card__content">
-                     <h3 className="product-card__name">{title}</h3>
-                     {subtitle && (
-                       <p className="product-card__subtitle">{subtitle}</p>
-                     )}
-                     <div className="product-card__price">{formatPriceRange(node.priceRangeV2)}</div>
-                   </div>
+                  <div className="product-card__content">
+                    <h3 className="product-card__name">{title}</h3>
+                    {subtitle && (
+                      <p className="product-card__subtitle">{subtitle}</p>
+                    )}
+                    <div className="product-card__price">{formatPriceRange(node.priceRangeV2)}</div>
+                  </div>
                 </Link>
               </div>
             );

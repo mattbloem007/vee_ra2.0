@@ -59,6 +59,6 @@ Pour into your favourite cup, taking care to preserve the beautiful froth on top
 
 ## Why This Method Works
 
-The French press method allows for gentle extraction of the botanical compounds while creating a rich, full-bodied texture. The plunging action creates beautiful froth that enhances the drinking experience.
+The French press method allows for gentle extraction of the flavours while creating a rich, full-bodied texture. The plunging action creates beautiful froth that enhances the drinking experience.
 
 Perfect for: Afternoon rituals, evening wind-down, or when you want to savor the full depth of your Vee/Ra blend.

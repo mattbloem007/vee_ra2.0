@@ -1,39 +1,24 @@
 import React from 'react';
-import { useStaticQuery, graphql } from 'gatsby';
+import { useStaticQuery, graphql, Link } from 'gatsby';
 import { GatsbyImage } from "gatsby-plugin-image";
-import { Link } from 'gatsby';
-import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
-import { BLOCKS, MARKS } from "@contentful/rich-text-types";
 
-const Bold = ({ children }) => <strong>{children}</strong>;
-const Text = ({ children }) => <p>{children}</p>;
-
-const options = {
-  renderMark: {
-    [MARKS.BOLD]: text => <Bold>{text}</Bold>,
-  },
-  renderNode: {
-    [BLOCKS.PARAGRAPH]: (node, children) => <Text>{children}</Text>,
-    [BLOCKS.EMBEDDED_ASSET]: node => {
-      return (
-        <div className="blog-image">
-          <GatsbyImage image={node.data.target.gatsbyImageData} alt={node.data.target.title || "Vee/Ra botanical blend image"} />
-        </div>
-      );
-    },
-  },
+const HERO_COPY = {
+  title: "Pure Cacao",
+  description:
+    "Minimally processed cacao and plant allies, ethically sourced and blended by hand in Cape Town. Just a daily cup that supports calm, steady energy.",
+  cta: "Find Your Ritual",
+  secondaryLabel: "Why real cacao?",
+  secondaryTo: "/about/#why-real-cacao",
+  trust: [
+    "Blended in Cape Town",
+    { label: "Ethically sourced cacao", to: "/about/#ethically-sourced-cacao" },
+  ],
 };
 
 const Hero = () => {
   const data = useStaticQuery(graphql`
     query HeroQuery {
       contentfulHero {
-        title
-        subtitle
-        cta
-        description {
-          raw
-        }
         bgImage {
           gatsbyImageData(
             width: 500
@@ -56,7 +41,7 @@ const Hero = () => {
     }
   `);
 
-  const heroData = data.contentfulHero;
+  const heroData = data.contentfulHero || {};
   const logo = heroData.logo?.gatsbyImageData;
   const heroImage = heroData.bgImage?.gatsbyImageData;
 
@@ -65,36 +50,57 @@ const Hero = () => {
       <div className="hero__container">
         <div className="hero__content">
           <h1 className="hero__title">
-            {heroData.title}
+            {HERO_COPY.title}
           </h1>
-          <h3 className="hero__subtitle">
-            {heroData.subtitle}
-          </h3>
           <p className="hero__description">
-          {documentToReactComponents(JSON.parse(heroData.description.raw), options)}
+            {HERO_COPY.description}
           </p>
-          <div className="hero__cta">
-            <Link to="/store" className="hero__cta__link">
-              {heroData.cta}
+          <div className="hero__actions">
+            <div className="hero__cta">
+              <Link to="/store" className="hero__cta__link">
+                {HERO_COPY.cta}
+              </Link>
+            </div>
+            <Link to={HERO_COPY.secondaryTo} className="hero__secondary-link">
+              {HERO_COPY.secondaryLabel}
             </Link>
           </div>
+          <ul className="hero__trust" aria-label="What makes Vee/Ra different">
+            {HERO_COPY.trust.map((item) => {
+              const label = typeof item === "string" ? item : item.label;
+              const to = typeof item === "string" ? null : item.to;
+              return (
+                <li key={label}>
+                  {to ? (
+                    <Link to={to} className="hero__trust-link">
+                      {label}
+                    </Link>
+                  ) : (
+                    label
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        
+
         <div className="hero__logo-stamp">
-          <GatsbyImage 
-            image={logo} 
-            alt="Vee/Ra Botanical Blends logo" 
-            className="hero__logo-stamp__image"
-            loading="eager"
-          />
+          {logo && (
+            <GatsbyImage
+              image={logo}
+              alt="Vee/Ra Botanical Blends logo"
+              className="hero__logo-stamp__image"
+              loading="eager"
+            />
+          )}
         </div>
-        
+
         <div className="hero__visual">
           <div className="hero__image">
             {heroImage ? (
-              <GatsbyImage 
-                image={heroImage} 
-                alt={heroData.title ? `${heroData.title} – Vee/Ra Botanical Blends` : "Vee/Ra ceremonial cacao botanical blends"} 
+              <GatsbyImage
+                image={heroImage}
+                alt="Vee/Ra real cacao drinks and botanical blends, slowly crafted in Cape Town"
                 className="hero__image__content"
                 loading="eager"
               />
@@ -112,4 +118,4 @@ const Hero = () => {
   );
 };
 
-export default Hero; 
+export default Hero;

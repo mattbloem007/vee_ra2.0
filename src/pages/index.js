@@ -11,16 +11,15 @@ import Contact from "../components/modern/contact";
 const SITE_URL = "https://www.veera.co.za";
 
 const IndexPage = () => {
-  // Structured data for the homepage with cacao focus
   const structuredData = [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "@id": `${SITE_URL}/#webpage`,
       url: `${SITE_URL}/`,
-      name: "Vee/Ra Botanical Blends | Ceremonial Cacao & Coffee Alternatives",
+      name: "Real Cacao Drinks, Slowly Crafted in Cape Town | Vee/Ra Botanical Blends",
       description:
-        "Premium ceremonial cacao blends and coffee alternative herbal wellness products crafted in South Africa for health, longevity, and inner harmony.",
+        "Real cacao drinks and botanical blends, slowly crafted by hand in Cape Town. Minimally processed cacao and plant allies, no refined sugar or milk powder.",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en",
@@ -29,20 +28,20 @@ const IndexPage = () => {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "@id": `${SITE_URL}/#products`,
-      name: "Cacao Blends & Wellness Products",
+      name: "Real Cacao Drinks & Botanical Blends",
       description:
-        "Premium ceremonial cacao blends and coffee alternative herbal wellness products",
+        "Real cacao drinks, a golden turmeric latte and a grounding coffee alternative, slowly crafted in Cape Town.",
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           item: {
             "@type": "Product",
-            name: "Mood Magick Cacao Blend",
+            name: "Mood Magick",
             description:
-              "Energising ceremonial cacao blend with lion's mane, reishi and ashwagandha for emotional balance and mood enhancement.",
-            url: `${SITE_URL}/store/`,
-            category: "Ceremonial Cacao",
+              "Real cacao blended with plant allies for mornings that feel clear and unhurried.",
+            url: `${SITE_URL}/store/mood-magick/`,
+            category: "Real Cacao Drink",
             brand: { "@type": "Brand", name: "Vee/Ra Botanical Blends" },
           },
         },
@@ -51,11 +50,11 @@ const IndexPage = () => {
           position: 2,
           item: {
             "@type": "Product",
-            name: "Moon Mylk Cacao Blend",
+            name: "Moon Mylk",
             description:
-              "Relaxing lunar-inspired ceremonial cacao and turmeric latte blend for calming evening rituals and intuition.",
-            url: `${SITE_URL}/store/`,
-            category: "Ceremonial Cacao",
+              "A warming turmeric blend to help you soften into rest.",
+            url: `${SITE_URL}/store/moon-mylk/`,
+            category: "Golden Turmeric Latte",
             brand: { "@type": "Brand", name: "Vee/Ra Botanical Blends" },
           },
         },
@@ -64,10 +63,10 @@ const IndexPage = () => {
           position: 3,
           item: {
             "@type": "Product",
-            name: "Ritual Roots Coffee Alternative",
+            name: "Ritual Roots",
             description:
-              "Grounding herbal coffee alternative with roasted bitter flavours for caffeine and coffee sensitive people.",
-            url: `${SITE_URL}/store/`,
+              "Roasted roots and plant allies for the richness of coffee, without the jitters.",
+            url: `${SITE_URL}/store/ritual-roots/`,
             category: "Coffee Alternative",
             brand: { "@type": "Brand", name: "Vee/Ra Botanical Blends" },
           },
@@ -79,9 +78,9 @@ const IndexPage = () => {
   return (
     <Layout>
       <SEO
-        title="Ceremonial Cacao Blends & Coffee Alternatives"
-        description="Discover premium ceremonial cacao blends, cacao ceremony rituals and natural coffee alternatives crafted in South Africa for health, longevity, and inner harmony."
-        keywords="ceremonial cacao, ceremonial grade cacao, cacao ceremonies, cacao blend, cacao wellness, cacao ritual, sacred cacao, coffee alternative, herbal coffee substitute, caffeine free coffee, botanical wellness, South Africa"
+        title="Real Cacao Drinks, Slowly Crafted in Cape Town"
+        description="Real cacao drinks and botanical blends made by hand in Cape Town. Minimally processed cacao and plant allies, no refined sugar or milk powder. Find your ritual."
+        keywords="real cacao, real hot chocolate, cacao drinks, cacao elixir, golden turmeric latte, coffee alternative, caffeine free, botanical blends, Cape Town, South Africa"
         structuredData={structuredData}
       />
       <Hero />

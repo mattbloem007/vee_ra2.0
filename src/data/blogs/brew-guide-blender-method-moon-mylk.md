@@ -4,7 +4,7 @@ slug: "blender-method-moon-mylk"
 date: "2024-01-15"
 category: "brew guides"
 videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE"
-description: "The blender method creates a smooth, frothy texture that enhances the absorption of beneficial compounds in your Moon Mylk blend. This method is perfect for those who prefer a creamy, well-mixed beverage with excellent bioavailability."
+description: "The blender method creates a smooth, frothy texture that brings out the full flavour and richness of your Moon Mylk blend. This method is perfect for those who prefer a creamy, well-mixed beverage."
 icon: "../assets/images/brew-methods/moon-mylk/blender-method-moon-mylk.png"
 steps:
   - "Add 1 heaped Tbsp (12.5g) of Moon Mylk to a high-speed blender"
@@ -17,7 +17,7 @@ products:
 
 # Blender Method - Moon Mylk
 
-The blender method creates a smooth, frothy texture that enhances the absorption of the beneficial compounds in your Moon Mylk blend. This method is perfect for those who prefer a creamy, well-mixed beverage with excellent bioavailability.
+The blender method creates a smooth, frothy texture that brings out the full flavour and richness of your Moon Mylk blend. This method is perfect for those who prefer a creamy, well-mixed beverage.
 
 ## What You'll Need
 
@@ -32,7 +32,7 @@ The blender method creates a smooth, frothy texture that enhances the absorption
 Measure out 1 heaped Tbsp (12.5g) of Moon Mylk into your blender container.
 
 ### Step 2: Add Hot Water
-Pour 8-12 ounces of hot water (just off the boil) over your blend. The hot water helps extract the full flavor and medicinal properties.
+Pour 8-12 ounces of hot water (just off the boil) over your blend. The hot water helps release the full flavour and aroma.
 
 ### Step 3: Blend to Perfection
 Start on low speed and gradually increase to high. Blend for 30-60 seconds until you achieve a smooth, frothy consistency.
@@ -49,6 +49,6 @@ Pour into your favourite cup and take a moment to appreciate the beautiful froth
 
 ## Why This Method Works
 
-The blender method creates a perfect emulsion of all the botanical compounds, ensuring you get the full spectrum of benefits from your Moon Mylk blend. The high-speed blending breaks down the ingredients into easily digestible particles while creating that signature frothy texture.
+The blender method creates a smooth emulsion of all the ingredients, so every ingredient is evenly blended into a smooth, creamy cup with that signature frothy texture.
 
-Perfect for: Evening rituals, lunar ceremonies, or anytime you want a smooth, luxurious Moon Mylk experience.
+Perfect for: Evening rituals, quiet moments, or anytime you want a smooth, luxurious Moon Mylk experience.

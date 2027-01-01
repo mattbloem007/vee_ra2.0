@@ -81,7 +81,7 @@ const NewsPage = ({ data }) => {
       url: `${siteUrl}/news/`,
       name: "News & Insights | Vee/Ra Botanical Blends",
       description:
-        "Articles on ceremonial cacao, coffee alternatives, botanical wellness, recipes, brew guides and rituals from Vee/Ra Botanical Blends.",
+        "Articles on real cacao, botanical blends, coffee alternatives, recipes, brew guides and daily rituals from Vee/Ra Botanical Blends.",
       isPartOf: { "@id": `${siteUrl}/#website` },
       inLanguage: "en",
       mainEntity: {
@@ -100,8 +100,8 @@ const NewsPage = ({ data }) => {
     <Layout>
       <SEO
         title="News & Insights – Cacao & Botanical Wellness Journal"
-        description="Explore Vee/Ra articles on ceremonial cacao, herbal coffee alternatives, caffeine-free living, brew guides, recipes and everyday wellness rituals."
-        keywords="ceremonial cacao articles, cacao benefits, coffee alternative, herbal wellness blog, brew guides, Vee/Ra news"
+        description="Explore Vee/Ra articles on real cacao, botanical blends, coffee alternatives, caffeine-free living, brew guides, recipes and everyday rituals."
+        keywords="real cacao articles, cacao drinks, coffee alternative, botanical blends blog, brew guides, Vee/Ra news"
         structuredData={newsSchemas}
       />
       
@@ -112,7 +112,7 @@ const NewsPage = ({ data }) => {
             <div className="news-header__content">
               <h1 className="news-header__title">News & Insights</h1>
               <p className="news-header__subtitle">
-                Discover wisdom, rituals, and insights for your sacred journey.
+                Discover stories, recipes, brew guides and everyday rituals.
               </p>
             </div>
           </header>
@@ -235,7 +235,7 @@ const NewsPage = ({ data }) => {
                   <p className="news-card__excerpt">
                     {post.body?.raw ? 
                       JSON.parse(post.body.raw).content[0]?.content[0]?.value?.substring(0, 150) + '...' : 
-                      'Read our latest insights on sacred rituals and botanical wisdom.'
+                      'Read our latest stories, brew guides and everyday rituals.'
                     }
                   </p>
                   

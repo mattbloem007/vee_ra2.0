@@ -5,6 +5,7 @@ import { GatsbyImage } from "gatsby-plugin-image";
 import { FaInstagram, FaEnvelope } from "react-icons/fa";
 import { slugify } from '../../utils/utilityFunctions';
 import SubscribeForm from './SubscribeForm';
+import { getProductCopy } from '../../data/productCopy';
 
 const Footer = () => {
   const data = useStaticQuery(graphql`
@@ -29,7 +30,7 @@ const Footer = () => {
   `);
 
   const logo = data.contentfulFooter?.logo?.gatsbyImageData;
-  const slogan = " ";
+  const slogan = "Real cacao. Slowly crafted in Cape Town.";
   const products = data.allShopifyProduct.edges;
   console.log(products);
   return (
@@ -54,29 +55,28 @@ const Footer = () => {
               <h4>Shop</h4>
               <Link to="/store">All Products</Link>
               {(() => {
-                // Sort products to ensure specific order: Mood Magick, Moon Mylk, Ritual Roots, then others
-                const sortedProducts = [...products].sort((a, b) => {
-                  const titleA = a.node.title.toLowerCase();
-                  const titleB = b.node.title.toLowerCase();
-                  
-                  // Priority order
-                  if (titleA.includes('mood magick')) return -1;
-                  if (titleB.includes('mood magick')) return 1;
-                  if (titleA.includes('moon mylk')) return -1;
-                  if (titleB.includes('moon mylk')) return 1;
-                  if (titleA.includes('ritual roots')) return -1;
-                  if (titleB.includes('ritual roots')) return 1;
-                  
-                  return 0;
-                });
-                
+                // Sort products into our signature order
+                const order = ['pure cacao', 'mood magick', 'moon mylk', 'ritual roots', 'classic cacao'];
+                const getOrder = (title) => {
+                  const normalized = title.toLowerCase();
+                  const index = order.findIndex((name) => normalized.includes(name));
+                  return index === -1 ? 999 : index;
+                };
+                const sortedProducts = [...products].sort((a, b) =>
+                  getOrder(a.node.title) - getOrder(b.node.title)
+                );
+
                 // Limit to 3 products after sorting
                 const limitedProducts = sortedProducts.slice(0, 3);
-                
+
                 return limitedProducts.map(({ node }) => {
+                  const copy = getProductCopy(node.title);
+                  const fallbackTitle = node.title.indexOf("-") > 0
+                    ? node.title.slice(0, node.title.indexOf("-")).trim()
+                    : node.title;
                   return (
                     <Link key={node.shopifyId} to={`/store/${slugify(node.title)}`}>
-                      {node.title.indexOf("-") > 0 ? node.title.slice(0, node.title.indexOf("-")) : node.title}
+                      {copy?.name || fallbackTitle}
                     </Link>
                   );
                 });
@@ -117,7 +117,7 @@ const Footer = () => {
           </div>
           
           <div className="footer__legal">
-            <span>&copy; 2025 Vee/Ra. All Rights Reserved.</span>
+            <span>&copy; 2026 Vee/Ra. All Rights Reserved.</span>
             <br />
             <span>Cottage 4, Winford Farm, 226 Red Hill Road, Cape Point, 7975</span>
           </div>

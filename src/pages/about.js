@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Layout from "../components/layout";
 import SEO from "../components/seo";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
@@ -49,11 +49,16 @@ const AboutPage = () => {
     }
   `);
 
-  const aboutData = data.contentfulAbout;
-  
-  // Debug logging
-  console.log('About page data:', aboutData);
-  console.log('Full query data:', data);
+  const aboutData = data?.contentfulAbout;
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash) {
+      const target = document.getElementById(window.location.hash.replace("#", ""));
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+      }
+    }
+  }, []);
 
   // Rich text rendering options
   const richTextOptions = {
@@ -76,9 +81,9 @@ const AboutPage = () => {
       [BLOCKS.EMBEDDED_ASSET]: node => {
         return (
           <div className="embedded-asset">
-            <GatsbyImage 
-              image={node.data.target.gatsbyImageData} 
-              alt={node.data.target.title || "Embedded content"} 
+            <GatsbyImage
+              image={node.data.target.gatsbyImageData}
+              alt={node.data.target.title || "Embedded content"}
             />
           </div>
         );
@@ -101,11 +106,11 @@ const AboutPage = () => {
   const fallbackContent = {
     section1: {
       title: "Why Vee/Ra?",
-      content: "In a world of quick fixes and synthetic solutions, Vee/Ra was born from a simple truth: nature provides everything we need for true wellness."
+      content: "Vee/Ra was born from a love of drinks that do more than taste good. We craft botanical blends that nourish the body and open the senses – drawing from ancient traditions, but made for modern lives. Our name holds the balance of masculine and feminine, reminding us that wellness is about harmony in all things."
     },
     section2: {
-      title: "Our Story", 
-      content: "Vee/Ra began as a personal journey of discovery. Matthew Gabriel, our founder, discovered the transformative power of pure cacao during his own wellness journey."
+      title: "Our Story",
+      content: "Before Vee/Ra, our lives unfolded in fast-moving worlds – computers, media, and finance – where productivity was believed to equal success. Each of us felt the call for something different: a slower, more intentional way of living that truly nourishes body, mind, and spirit. Cacao became our guide. Through cacao, we discovered not just a drink, but a daily ritual – a way of connecting with ourselves, each other, and the natural world."
     },
     section3: {
       title: "Cacao as Our Guide",
@@ -116,17 +121,17 @@ const AboutPage = () => {
       content: "Nestled in the breathtaking Cape Point region of South Africa, our home is where the magic happens."
     },
     section5: {
-      title: "Meet Our Team",
-      content: "Our passionate team of cacao enthusiasts and wellness practitioners are dedicated to bringing you the finest ceremonial cacao experiences."
+      title: "Who We Are",
+      content: "Meet the people behind Vee/Ra."
     }
   };
 
-  // Structured data for about page with cacao focus
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Vee/Ra Botanical Blends",
-    "description": "Premium cacao brand dedicated to crafting pure cacao blends for wellness, ritual, and inner harmony. Specialising in pure cacao and botanical wellness.",
+    "description":
+      "Real cacao drinks and botanical blends, slowly crafted by hand in Cape Town using minimally processed cacao and plant allies.",
     "url": "https://www.veera.co.za/",
     "@id": "https://www.veera.co.za/#organization",
     "logo": "https://www.veera.co.za/logo.png",
@@ -135,54 +140,40 @@ const AboutPage = () => {
     "founder": {
       "@type": "Person",
       "name": "Matthew Gabriel",
-      "jobTitle": "Founder & CEO",
-      "description": "Passionate about cacao and herbal medicinals, dedicated to bringing ancient cacao wisdom to modern wellness practices"
+      "jobTitle": "Founder",
+      "description":
+        "Founder of Vee/Ra Botanical Blends, passionate about real cacao, plant allies and slow daily rituals.",
     },
-    "mission": "To provide premium cacao blends that honour ancient traditions while supporting modern wellness and spiritual practices",
+    "mission":
+      "Vee/Ra makes real cacao drinks and botanical blends to be enjoyed slowly, every day, as a ritual of returning to yourself.",
     "values": [
-      "Cacao Excellence",
-      "Traditional Wisdom",
-      "Wellness & Healing",
       "Sustainability",
-      "Community & Connection"
+      "Integrity",
+      "Dignity",
+      "Compassion",
     ],
     "sameAs": [
-      "https://instagram.com/veera_cacao"
+      "https://instagram.com/veera_cacao",
     ],
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "Cottage 4, Winford Farm, 226 Red Hill Road",
+      "addressLocality": "Cape Point",
+      "postalCode": "7975",
+      "addressRegion": "Western Cape",
       "addressCountry": "ZA",
-      "addressRegion": "South Africa",
-      "addressLocality": "Cape Point"
     },
-    "additionalProperty": [
-      {
-        "@type": "PropertyValue",
-        "name": "Specialty",
-        "value": "Ceremonial Cacao"
-      },
-      {
-        "@type": "PropertyValue",
-        "name": "Product Category",
-        "value": "Ceremonial Grade Cacao Blends"
-      },
-      {
-        "@type": "PropertyValue",
-        "name": "Service Type",
-        "value": "Cacao Ceremonies & Wellness"
-      }
-    ]
   };
 
   return (
     <Layout>
-      <SEO 
-        title="About Us – Our Cacao Story"
-        description="Learn about Vee/Ra's journey in cacao. Discover our mission to bring premium cacao blends and ancient cacao wisdom to modern wellness practices."
-        keywords="about Vee/Ra cacao, ceremonial cacao heritage, cacao brand story, ceremonial cacao mission, cacao wellness company, Matthew Gabriel cacao, ceremonial cacao south africa"
+      <SEO
+        title="About Us – Real Cacao, Slowly Crafted in Cape Town"
+        description="Vee/Ra makes real cacao drinks and botanical blends to be enjoyed slowly, every day. Learn why real cacao matters and how we source our cacao from Cameroon and Tanzania."
+        keywords="about Vee/Ra, real cacao, real hot chocolate, cacao sourced from Cameroon and Tanzania, ethically sourced cacao, botanical blends, Cape Town"
         structuredData={structuredData}
       />
-      
+
       <div className="about-page">
         <div className="container">
           {/* Hero Section */}
@@ -190,8 +181,8 @@ const AboutPage = () => {
             <div className="about-hero__content">
               <h1 className="about-hero__title">WE ARE DEVOTED TO CACAO</h1>
               <p className="about-hero__subtitle">
-                Premium cacao blends and coffee alternatives crafted with intention,<br />
-                honouring ancient wisdom for modern wellness.
+                Real cacao drinks and botanical blends crafted with intention,<br />
+                honouring ancient wisdom for modern daily rituals.
               </p>
             </div>
           </div>
@@ -211,8 +202,8 @@ const AboutPage = () => {
               </div>
               <div className="about-section__image">
                 {aboutData?.section1image ? (
-                  <GatsbyImage 
-                    image={getImage(aboutData.section1image)} 
+                  <GatsbyImage
+                    image={getImage(aboutData.section1image)}
                     alt={aboutData.section1image.title || "Section 1 image"}
                     className="about-section__img"
                   />
@@ -240,8 +231,8 @@ const AboutPage = () => {
               </div>
               <div className="about-section__image">
                 {aboutData?.section2image ? (
-                  <GatsbyImage 
-                    image={getImage(aboutData.section2image)} 
+                  <GatsbyImage
+                    image={getImage(aboutData.section2image)}
                     alt={aboutData.section2image.title || "Section 2 image"}
                     className="about-section__img"
                   />
@@ -269,8 +260,8 @@ const AboutPage = () => {
               </div>
               <div className="about-section__image">
                 {aboutData?.section3image ? (
-                  <GatsbyImage 
-                    image={getImage(aboutData.section3image)} 
+                  <GatsbyImage
+                    image={getImage(aboutData.section3image)}
                     alt={aboutData.section3image.title || "Section 3 image"}
                     className="about-section__img"
                   />
@@ -279,6 +270,37 @@ const AboutPage = () => {
                     <p>Image loading...</p>
                   </div>
                 )}
+              </div>
+            </div>
+          </section>
+
+          {/* Ethically Sourced Cacao */}
+          <section id="ethically-sourced-cacao" className="about-section about-section--sourcing">
+            <div className="about-section__content about-section__content--text-only">
+              <div className="about-section__text">
+                <h1>Ethically Sourced Cacao</h1>
+                <p>
+                  Our cacao is grown in Cameroon and Tanzania by farmers who know their trees
+                  season by season. Today we buy through trusted South African partners who
+                  share our standards for quality and fair treatment. The Cameroon beans come
+                  from a trusted farm Cooko in Ntui (
+                  <a
+                    href="https://www.cooko.co/more-about-our-cocoa"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    more about our cocoa
+                  </a>
+                  ). Our Tanzanian cacao is selected through trusted partners who share our
+                  commitment to quality and fair treatment.
+                </p>
+                <p>
+                  Our next step is a path to direct trade: buying from partner farms
+                  ourselves, paying a fair price, and building long relationships rather than
+                  one-off orders. We're looking for farms that grow cacao in ways that restore
+                  the forest instead of exhausting it. When those partnerships are in place,
+                  you'll meet the growers here by name.
+                </p>
               </div>
             </div>
           </section>
@@ -298,8 +320,8 @@ const AboutPage = () => {
               </div>
               <div className="about-section__image">
                 {aboutData?.section4image ? (
-                  <GatsbyImage 
-                    image={getImage(aboutData.section4image)} 
+                  <GatsbyImage
+                    image={getImage(aboutData.section4image)}
                     alt={aboutData.section4image.title || "Section 4 image"}
                     className="about-section__img"
                   />
@@ -331,8 +353,8 @@ const AboutPage = () => {
                     {Array.isArray(aboutData.section5image2) ? (
                       aboutData.section5image2.map((member, index) => (
                         <div key={index} className="team-member">
-                          <GatsbyImage 
-                            image={getImage(member)} 
+                          <GatsbyImage
+                            image={getImage(member)}
                             alt={member.title || `Team member ${index + 1}`}
                             className="team-member__image"
                           />
@@ -341,8 +363,8 @@ const AboutPage = () => {
                       ))
                     ) : (
                       <div className="team-member">
-                        <GatsbyImage 
-                          image={getImage(aboutData.section5image2)} 
+                        <GatsbyImage
+                          image={getImage(aboutData.section5image2)}
                           alt={aboutData.section5image2.title || "Team member"}
                           className="team-member__image"
                         />
@@ -379,4 +401,4 @@ const AboutPage = () => {
   );
 };
 
-export default AboutPage; 
+export default AboutPage;

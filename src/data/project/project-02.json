@@ -1,23 +1,26 @@
 {
-    "id": "project-02",
-    "title": "Moon Mylk",
-    "category": "Cacao",
-    "client": "Arloko Corp",
-    "imgesBY": "Draxler",
-    "year": "2009 - 2019",
-    "featured_image": "./images/products/moon_mylk.jpg",
-    "is_featured": true,
-    "body": [
-        "Aussies were developed on ranches in the western United States, and were seen as early as the 1800s. These pups are very focused, and need lots of attention, pawsitive reinforcement, and exercise. They can still be found working on the ranch, but also work as guide dogs, therapy dogs, drug detectors, and of course, man’s best friend. People often seek them out for their incredibly strong hunting abilities. They are excellent swimmers, too, so a nice lake or pool is A-OK! However, they do require regular exercise and would fit best with an active family."
-    ],
-    "features": [
-        {
-            "id": "feature-1",
-            "image": "./images/products/moon_mylk.jpg"
-        },
-        {
-            "id": "feature-2",
-            "image": "./images/products/moon_mylk.jpg"
-        }
-    ]
+  "id": "project-02",
+  "title": "Moon Mylk",
+  "category": "Cacao",
+  "client": "Vee/Ra Botanical Blends",
+  "imgesBY": "Draxler",
+  "year": "2026",
+  "featured_image": "./images/products/moon_mylk.jpg",
+  "is_featured": true,
+  "body": [
+    "Moon Mylk is a golden turmeric latte for calm evenings.",
+    "A warming blend of turmeric, Ceylon cinnamon and cacao butter, thoughtfully combined with GABA, L-theanine, magnesium, mucuna and long pepper.",
+    "Naturally caffeine-free, Moon Mylk is made to sit comfortably in your wind-down ritual. Blend in small batches by hand in Cape Town.",
+    "Add 1 heaped tablespoon to warm milk of choice. Allow time to melt, froth, and enjoy slowly."
+  ],
+  "features": [
+    {
+      "id": "feature-1",
+      "image": "./images/products/moon_mylk.jpg"
+    },
+    {
+      "id": "feature-2",
+      "image": "./images/products/moon_mylk.jpg"
+    }
+  ]
 }

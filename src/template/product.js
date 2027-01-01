@@ -6,6 +6,7 @@ import { GatsbyImage } from "gatsby-plugin-image";
 import { useStore } from "../context/StoreContext";
 import ProductAccordion from "../components/modern/ProductAccordion";
 import { getProductData } from "../data/products";
+import { getProductCopy, splitProductTitle } from "../data/productCopy";
 import { formatPrice, slugify } from "../utils/utilityFunctions";
 import { buildProductSchema, buildBreadcrumbSchema, truncate, absoluteUrl } from "../utils/schemaBuilders";
 
@@ -13,20 +14,17 @@ const Product = (props) => {
     const data = props.data;
     const siteUrl = data.site.siteMetadata.siteUrl.replace(/\/$/, '');
     const siteName = data.site.siteMetadata.title;
+    const copy = getProductCopy(data.shopifyProduct.handle) || getProductCopy(data.shopifyProduct.title);
+    const titleFallback = splitProductTitle(data.shopifyProduct.title || '');
+    const displayName = copy?.name || titleFallback.title || data.shopifyProduct.title;
+    const displaySubtitle = copy?.subtitle || titleFallback.subtitle;
 
     // SEO metadata for this product
-    const seoTitleParts = (() => {
-        const parts = (data.shopifyProduct.title || '').split('-').map(p => p.trim()).filter(Boolean);
-        return parts.length >= 2
-            ? { title: parts[0], subtitle: parts.slice(1).join(' - ') }
-            : { title: data.shopifyProduct.title, subtitle: '' };
-    })();
-    const seoTitle = seoTitleParts.subtitle
-        ? `${seoTitleParts.title} – ${seoTitleParts.subtitle}`
-        : seoTitleParts.title;
-    const seoDescription = data.shopifyProduct.descriptionHtml
-        ? truncate(data.shopifyProduct.descriptionHtml.replace(/<[^>]*>/g, ' '), 160)
-        : `Shop ${seoTitleParts.title} by Vee/Ra Botanical Blends – premium botanical blends crafted in South Africa for wellness, ritual and inner harmony.`;
+    const seoTitle = copy?.seoTitle || (displaySubtitle ? `${displayName} – ${displaySubtitle}` : displayName);
+    const seoDescription = copy?.shortDescription
+        || (data.shopifyProduct.descriptionHtml
+            ? truncate(data.shopifyProduct.descriptionHtml.replace(/<[^>]*>/g, ' '), 160)
+            : `Shop ${displayName} by Vee/Ra Botanical Blends – real cacao drinks and botanical blends crafted in Cape Town.`);
     const productPath = `/store/${slugify(data.shopifyProduct.title)}/`;
     const productUrl = absoluteUrl(productPath, siteUrl);
     const seoImage = data.shopifyProduct.featuredImage?.gatsbyImageData?.images?.fallback?.src;
@@ -36,12 +34,13 @@ const Product = (props) => {
             url: productUrl,
             siteUrl,
             siteName,
+            descriptionOverride: copy?.shortDescription,
         }),
         buildBreadcrumbSchema(
             [
                 { name: 'Home', url: '/' },
                 { name: 'Store', url: '/store/' },
-                { name: seoTitleParts.title, url: productPath },
+                { name: displayName, url: productPath },
             ],
             siteUrl
         ),
@@ -96,7 +95,7 @@ const Product = (props) => {
       };
     };
 
-    // Function to get product slogan based on product title
+    // Legacy slogan fallback for products without local copy
     const getProductSlogan = (productTitle) => {
       const title = productTitle.toLowerCase();
       if (title.includes('mood') || title.includes('magick')) {
@@ -122,6 +121,8 @@ const Product = (props) => {
         productData = getProductData('mood-magick');
       } else if (title.includes('moon') || title.includes('mylk')) {
         productData = getProductData('moon-mylk');
+      } else if (title.includes('pure cacao')) {
+        productData = getProductData('pure-cacao');
       }
     }
     
@@ -330,7 +331,7 @@ const Product = (props) => {
                 title={seoTitle}
                 description={seoDescription}
                 image={seoImage}
-                keywords={`${seoTitleParts.title}, Vee/Ra, ceremonial cacao, botanical blend, coffee alternative, South Africa`}
+                keywords={copy?.keywords || `${displayName}, Vee/Ra, real cacao, botanical blend, coffee alternative, Cape Town`}
                 structuredData={productSchemas}
             />
             <div className="product-page">
@@ -341,7 +342,7 @@ const Product = (props) => {
                         <span className="breadcrumb__separator">/</span>
                         <Link to="/store" className="breadcrumb__link">Store</Link>
                         <span className="breadcrumb__separator">/</span>
-                        <span className="breadcrumb__current">{data.shopifyProduct.title}</span>
+                        <span className="breadcrumb__current">{displayName}</span>
                     </nav>
 
                     <div className="product-grid">
@@ -412,12 +413,12 @@ const Product = (props) => {
                         <div className="product-details">
                             {(() => {
                   const { title, subtitle } = extractTitleAndSubtitle(data.shopifyProduct.title);
-                  const slogan = getProductSlogan(data.shopifyProduct.title);
+                  const slogan = copy ? '' : getProductSlogan(data.shopifyProduct.title);
                   return (
                     <>
-                      <h1 className="product-details__title">{formatTitleWithCapitalizedLetters(title)}</h1>
-                      {subtitle && (
-                        <p className="product-details__subtitle">{subtitle}</p>
+                      <h1 className="product-details__title">{copy ? displayName : formatTitleWithCapitalizedLetters(title)}</h1>
+                      {displaySubtitle && (
+                        <p className="product-details__subtitle">{displaySubtitle}</p>
                       )}
                       {slogan && (
                         <p className="product-details__slogan">{slogan}</p>
@@ -608,7 +609,53 @@ const Product = (props) => {
                             )}
 
                             {/* Product Description */}
-                            {data.shopifyProduct.descriptionHtml && (
+                            {copy ? (
+                                <div className="product-description">
+                                    <h3>About this blend</h3>
+                                    <div className="product-description__content">
+                                        <p>{copy.shortDescription}</p>
+                                        {copy.atAGlance && copy.atAGlance.length > 0 && (
+                                            <>
+                                                <h4>At a glance</h4>
+                                                <ul>
+                                                    {copy.atAGlance.map((item, index) => (
+                                                        <li key={index}>{item}</li>
+                                                    ))}
+                                                </ul>
+                                            </>
+                                        )}
+                                    </div>
+                                    {copy.why && (
+                                        <div className="product-description__content product-story">
+                                            <h3>{copy.why.title}</h3>
+                                            <p>{copy.why.intro}</p>
+                                            <ul>
+                                                {copy.why.points.map((point, index) => (
+                                                    <li key={index}>
+                                                        <strong>{point.heading}</strong> {point.text}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                    {copy.story && (
+                                        <div className="product-description__content product-story">
+                                            <h3>{copy.storyTitle || 'Our story'}</h3>
+                                            <p>{copy.story}</p>
+                                        </div>
+                                    )}
+                                    {copy.howTo && copy.howTo.length > 0 && (
+                                        <div className="product-description__content product-story">
+                                            <h3>{copy.howToTitle || 'How to make it'}</h3>
+                                            <ol>
+                                                {copy.howTo.map((step, index) => (
+                                                    <li key={index}>{step}</li>
+                                                ))}
+                                            </ol>
+                                        </div>
+                                    )}
+                                </div>
+                            ) : data.shopifyProduct.descriptionHtml && (
                                 <div className="product-description">
                                     <h3>About this blend</h3>
                                     <div 

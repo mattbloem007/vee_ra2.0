@@ -4,7 +4,7 @@ slug: "jar-shaking-method"
 date: "2024-01-17"
 category: "brew guides"
 videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE"
-description: "The jar shaking method offers quick and effective preparation for those seeking a simple yet potent experience. This technique is perfect for on-the-go brewing and creates a well-mixed, consistent beverage."
+description: "The jar shaking method offers quick and effective preparation for those seeking a simple, flavourful experience. This technique is perfect for on-the-go brewing and creates a well-mixed, consistent beverage."
 icon: "../assets/images/brew-methods/moon-mylk-deep-gold/jar-method-deep-gold.png"
 steps:
   - "Add your Vee/Ra blend (1½ - 2 Tbsp (15g) for Mood Magick OR 1 heaped Tbsp (12.5g) for Moon Mylk) to a jar or sealable flask"
@@ -56,6 +56,6 @@ Allow the mixture to settle for 1-2 minutes, then enjoy your perfectly brewed Ve
 
 ## Why This Method Works
 
-The jar shaking method creates a simple emulsion that effectively combines all the botanical compounds. The shaking action helps break down the ingredients and creates a smooth, drinkable consistency.
+The jar shaking method creates a simple emulsion that effectively combines all the ingredients. The shaking action helps break down the ingredients and creates a smooth, drinkable consistency.
 
 Perfect for: Travel, camping, office rituals, or when you want a simple, no-fuss brewing method.

@@ -3,14 +3,47 @@ import Layout from "../components/layout";
 import SEO from "../components/seo";
 import Products from "../components/modern/products";
 
+const SITE_URL = "https://www.veera.co.za";
+
+const STORE_ITEMS = [
+  {
+    name: "Mood Magick",
+    description:
+      "Real cacao blended with plant allies for mornings that feel clear and unhurried.",
+    category: "Cacao Elixir",
+    url: `${SITE_URL}/store/mood-magick/`,
+  },
+  {
+    name: "Moon Mylk",
+    description:
+      "A warming golden blend of turmeric, Ceylon cinnamon and cacao butter for calm evenings.",
+    category: "Golden Turmeric Latte",
+    url: `${SITE_URL}/store/moon-mylk/`,
+  },
+  {
+    name: "Ritual Roots",
+    description:
+      "Roasted roots and plant allies for the richness of coffee, without the jitters.",
+    category: "Coffee Alternative",
+    url: `${SITE_URL}/store/ritual-roots/`,
+  },
+  {
+    name: "Cacao Cleanse",
+    description:
+      "A self-guided seasonal reset ritual delivered by email, with cacao at the centre.",
+    category: "Guided Ritual",
+    url: `${SITE_URL}/store/cacao-cleanse/`,
+  },
+];
+
 const StorePage = () => {
-  // Structured data for store page with cacao focus
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Store",
-    "name": "Vee/Ra Cacao Store",
-    "description": "Premium ceremonial cacao blends and coffee alternative herbal wellness products. Shop ceremonial grade cacao, cacao ceremony kits, and wellness supplements.",
-    "url": "https://www.veera.co.za/store/",
+    "name": "Vee/Ra Store",
+    "description":
+      "Shop Vee/Ra real cacao drinks, a golden turmeric latte and a grounding coffee alternative, slowly crafted by hand in Cape Town.",
+    "url": `${SITE_URL}/store/`,
     "email": "info@veera.co.za",
     "address": {
       "@type": "PostalAddress",
@@ -26,134 +59,78 @@ const StorePage = () => {
     "priceRange": "$$",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Cacao Blends & Wellness Products",
-      "description": "Premium ceremonial cacao blends and coffee alternative herbal wellness products",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Product",
-            "name": "Mood Magick Cacao Blend",
-            "description": "Ceremonial cacao blend for emotional balance and mood enhancement. Perfect for cacao ceremonies and daily wellness rituals.",
-            "category": "Ceremonial Cacao",
-            "brand": {
-              "@type": "Brand",
-              "name": "Vee/Ra Botanical Blends"
-            },
-            "offers": {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ZAR",
-              "url": "https://www.veera.co.za/store/"
-            }
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Product",
-            "name": "Moon Mylk Cacao Blend",
-            "description": "Lunar-inspired ceremonial cacao blend for intuition and feminine energy. Ideal for moon ceremonies and spiritual practices.",
-            "category": "Ceremonial Cacao",
-            "brand": {
-              "@type": "Brand",
-              "name": "Vee/Ra Botanical Blends"
-            },
-            "offers": {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ZAR",
-              "url": "https://www.veera.co.za/store/"
-            }
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Product",
-            "name": "Ritual Roots Coffee Alternative",
-            "description": "Herbal coffee alternative blend with roasted bitter flavors. Perfect for caffeine and coffee sensitive people seeking a rich, warming morning ritual.",
-            "category": "Coffee Alternative",
-            "brand": {
-              "@type": "Brand",
-              "name": "Vee/Ra Botanical Blends"
-            },
-            "offers": {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ZAR",
-              "url": "https://www.veera.co.za/store/"
-            }
+      "name": "Real Cacao Drinks & Botanical Blends",
+      "description":
+        "Real cacao drinks, a golden turmeric latte and a grounding coffee alternative, slowly crafted in Cape Town.",
+      "itemListElement": STORE_ITEMS.map((item) => ({
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": item.name,
+          "description": item.description,
+          "category": item.category,
+          "brand": {
+            "@type": "Brand",
+            "name": "Vee/Ra Botanical Blends"
+          },
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "priceCurrency": "ZAR",
+            "url": item.url
           }
         }
-      ]
+      }))
     },
     "sameAs": [
       "https://instagram.com/veera_cacao"
-    ],
-    "additionalProperty": [
-      {
-        "@type": "PropertyValue",
-        "name": "Specialty",
-        "value": "Cacao & Wellness"
-      },
-      {
-        "@type": "PropertyValue",
-        "name": "Product Type",
-        "value": "Premium Cacao Blends & Coffee Alternatives"
-      },
-      {
-        "@type": "PropertyValue",
-        "name": "Location",
-        "value": "Cape Point, South Africa"
-      }
     ]
   };
 
   return (
     <Layout>
-      <SEO 
-        title="Cacao Store – Ceremonial Cacao Blends & Coffee Alternatives"
-        description="Shop premium cacao blends and coffee alternative herbal wellness products. Discover premium cacao, and coffee alternatives for health and ritual."
-        keywords="ceremonial cacao store, cacao blend shop, ceremonial grade cacao, coffee alternative, herbal coffee substitute, caffeine free coffee, botanical wellness store, South Africa"
+      <SEO
+        title="Real Cacao Store – Cacao Drinks & Coffee Alternatives"
+        description="Shop real cacao drinks, a golden turmeric latte and a grounding coffee alternative, slowly crafted by hand in Cape Town. No added refined sugar, no milk powder."
+        keywords="real cacao store, real hot chocolate, cacao elixir, golden turmeric latte, coffee alternative, caffeine free drink, botanical blends, Cape Town, South Africa"
         structuredData={structuredData}
       />
-      
+
       <div className="store-page">
         <div className="container">
           <div className="store-header">
-            <h1>Vee/Ra Store</h1>
+            <h1>Find Your Ritual</h1>
             <p className="store-subtitle">
-              Discover our carefully curated collections of premium cacao blends, coffee alternatives and nutritional journeys. 
-              <br/>Each product is crafted with intention for wellness, ritual, and inner harmony.
+              Real cacao drinks and botanical blends, slowly crafted by hand in Cape Town.
+              <br/>Minimally processed cacao and plant allies. No added refined sugar, no milk powder.
               <br />
               <br/>
               Mix, match, and make it yours – combine any three of our blends for unique flavour twists!
             </p>
           </div>
-          
+
           <Products />
-          
+
           <div className="store-info">
             <div className="cacao-info">
               <h2>About Our Cacao</h2>
               <p>
-              Our cacao is sourced carefully. We only use organic cacao where possible
-              that is fairtrade. Our Mood Magick and Moon Mylk contains premium cacao combined
-              with carefully selected botanicals for enhanced benefits.
+                Our cacao comes from Cameroon and Tanzania, selected through trusted
+                partners who share our standards for quality and fair treatment. We use
+                organic ingredients where possible, and we're working on a path towards
+                buying directly from the farms themselves.
               </p>
             </div>
-            
+
             <div className="coffee-alternative-info">
               <h2>About Our Coffee Alternatives</h2>
               <p>
-                For those sensitive to caffeine or seeking coffee alternatives, 
+                For those sensitive to caffeine or looking for a coffee alternative,
                 our Ritual Roots blend offers rich, roasted flavours without the
-                jitters. Perfect for morning rituals and those transitioning away 
-                from coffee.
+                jitters. A grounding cup for slow mornings and afternoon pauses.
               </p>
             </div>
-            
+
             <div className="shipping-info">
               <h2>Shipping & Returns</h2>
               <p>
@@ -167,18 +144,17 @@ const StorePage = () => {
             <div className="quality-assurance">
               <h2>Quality Assurance</h2>
               <p>
-              All our products are crafted with organic ingredients – where possible –
-              that are ethically sourced. Each batch is tested for purity, potency, and
-              quality standards. We use high-potency extracts and ingredients chosen for
-              their bioavailability, so every blend delivers real, felt benefits.
+                All our products are blended by hand in small batches in Cape Town using
+                organic ingredients where possible. We choose short, honest ingredient
+                lists and take care with every step, from sourcing to packing.
               </p>
             </div>
 
             <div className="local-business-info">
               <h2>Proudly South African</h2>
               <p>
-              Vee/Ra is a South African business, and we support other local South
-              African businesses and suppliers wherever possible.
+                Vee/Ra is a South African business, and we support other local South
+                African businesses and suppliers wherever possible.
               </p>
             </div>
           </div>

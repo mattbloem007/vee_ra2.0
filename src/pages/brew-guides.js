@@ -266,7 +266,7 @@ const BrewGuides = ({ data }) => {
       url: `${siteUrl}/brew-guides/`,
       name: "Brew Guides | Vee/Ra Botanical Blends",
       description:
-        "Step-by-step brew guides for Vee/Ra ceremonial cacao blends and herbal coffee alternatives – blender, French press, froth and jar shaking methods.",
+        "Step-by-step brew guides for Vee/Ra real cacao drinks and botanical blends – blender, French press, froth and jar shaking methods.",
       isPartOf: { "@id": `${siteUrl}/#website` },
       inLanguage: "en",
       mainEntity: {
@@ -285,8 +285,8 @@ const BrewGuides = ({ data }) => {
     <Layout>
       <SEO
         title="Brew Guides – How to Brew Cacao Blends & Coffee Alternatives"
-        description="Master the art of brewing Vee/Ra ceremonial cacao blends and herbal coffee alternatives with our easy step-by-step brew guides for blender, French press, froth and jar methods."
-        keywords="how to brew cacao, cacao brew guide, French press cacao, ceremonial cacao preparation, coffee alternative brew guide, Vee/Ra brew guides"
+        description="Learn how to brew Vee/Ra real cacao drinks, turmeric lattes and coffee alternatives with our easy step-by-step brew guides for blender, French press, froth and jar methods."
+        keywords="how to brew cacao, real cacao drink, French press cacao, hot chocolate preparation, coffee alternative brew guide, Vee/Ra brew guides"
         structuredData={brewSchemas}
       />
       

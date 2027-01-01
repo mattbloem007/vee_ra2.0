@@ -5,6 +5,9 @@ const ScrollToTop = () => {
   const location = useLocation();
 
   useEffect(() => {
+    // Allow in-page anchor links (e.g. /about/#why-real-cacao) to scroll to their target
+    if (location.hash) return undefined;
+
     // Force scroll to top using multiple methods
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
@@ -18,7 +21,7 @@ const ScrollToTop = () => {
     }, 50);
     
     return () => clearTimeout(timer);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     // Global scroll to top function
@@ -36,6 +39,7 @@ const ScrollToTop = () => {
     
     // Use MutationObserver to detect page content changes
     const observer = new MutationObserver(() => {
+      if (window.location.hash) return;
       forceScrollToTop();
     });
     

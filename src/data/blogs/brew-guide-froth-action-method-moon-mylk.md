@@ -4,7 +4,7 @@ slug: "froth-action-method-moon-mylk"
 date: "2024-08-22"
 category: "brew guides"
 videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE"
-description: "The froth action method creates beautiful, rich froth that enhances the lunar properties of your Moon Mylk blend. This technique produces a luxurious, café-style beverage perfect for evening rituals and lunar ceremonies."
+description: "The froth action method creates beautiful, rich froth that brings out the rich flavour and froth of your Moon Mylk blend. This technique produces a luxurious, café-style beverage perfect for slow evening rituals."
 icon: "../assets/images/brew-methods/moon-mylk/froth-action-method-moon-mylk.png"
 steps:
   - "Add 1 heaped Tbsp (12.5g) of Moon Mylk to a French press or milk frothing plunger"
@@ -17,7 +17,7 @@ products:
 
 # Froth Action Method - Moon Mylk
 
-The froth action method creates beautiful, rich froth that enhances the lunar properties of your Moon Mylk blend. This technique produces a luxurious, café-style beverage perfect for evening rituals and lunar ceremonies.
+The froth action method creates beautiful, rich froth that brings out the rich flavour and froth of your Moon Mylk blend. This technique produces a luxurious, café-style beverage perfect for slow evening rituals.
 
 ## What You'll Need
 
@@ -36,7 +36,7 @@ The froth action method creates beautiful, rich froth that enhances the lunar pr
 2. **Add hot water and steep**
    - Pour hot water (180°F/82°C) over the blend
    - Let steep for 2-3 minutes for optimal flavor extraction
-   - Don't use boiling water as it can damage delicate compounds
+   - Don't use boiling water, as it can affect the flavour and texture
 
 3. **Create the froth**
    - Gently press the plunger down
@@ -50,7 +50,7 @@ The froth action method creates beautiful, rich froth that enhances the lunar pr
 
 ## Perfect For
 
-- **Moon Mylk**: Perfect for lunar rituals and intention setting
+- **Moon Mylk**: Perfect for slow evening rituals and quiet moments
 - **Evening rituals**: Wind down with a frothy, calming beverage
 - **Special moments**: When you want a luxurious, café-style experience
 

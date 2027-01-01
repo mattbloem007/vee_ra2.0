@@ -60,6 +60,7 @@ export function onRenderBody({ setHeadComponents}) {
       crossOrigin="anonymous"
     />,
     <script
+     key="omnisend"
      dangerouslySetInnerHTML={{
         __html:`
         window.omnisend = window.omnisend || [];

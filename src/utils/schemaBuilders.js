@@ -139,6 +139,7 @@ export const buildProductSchema = ({
   url,
   siteUrl,
   siteName,
+  descriptionOverride,
 }) => {
   if (!product) return null
 
@@ -155,7 +156,9 @@ export const buildProductSchema = ({
   const imageSrc =
     product.featuredImage?.gatsbyImageData?.images?.fallback?.src
 
-  const description = product.descriptionHtml
+  const description = descriptionOverride
+    ? truncate(descriptionOverride, 300)
+    : product.descriptionHtml
     ? truncate(product.descriptionHtml.replace(/<[^>]*>/g, " "), 300)
     : product.description || undefined
 

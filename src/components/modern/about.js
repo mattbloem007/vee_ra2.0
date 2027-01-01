@@ -1,44 +1,11 @@
 import React from 'react';
 import { useStaticQuery, graphql, Link } from 'gatsby';
-import { GatsbyImage, getImage } from "gatsby-plugin-image";
-import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
-import { BLOCKS, MARKS } from "@contentful/rich-text-types";
-
-const Bold = ({ children }) => <strong>{children}</strong>;
-const Text = ({ children }) => <p>{children}</p>;
-
-const options = {
-  renderMark: {
-    [MARKS.BOLD]: text => <Bold>{text}</Bold>,
-  },
-  renderNode: {
-    [BLOCKS.PARAGRAPH]: (node, children) => <Text>{children}</Text>,
-    [BLOCKS.EMBEDDED_ASSET]: node => {
-      return (
-        <div className="blog-image">
-          <GatsbyImage 
-            image={node.data.target.gatsbyImageData} 
-            alt={node.data.target.title || "Vee/Ra botanical blend image"}
-            loading="lazy"
-            placeholder="blurred"
-            formats={['auto', 'webp', 'avif']}
-            quality={85}
-          />
-        </div>
-      );
-    },
-  },
-};
+import { GatsbyImage } from "gatsby-plugin-image";
 
 const About = () => {
   const data = useStaticQuery(graphql`
     query AboutSectionQuery {
       contentfulAboutHome {
-        title
-        description {
-          raw
-        }
-        cta
         image {
           gatsbyImageData(
             width: 600
@@ -51,42 +18,7 @@ const About = () => {
     }
   `);
 
-  // Fallback data in case Contentful is unavailable
-  const fallbackData = {
-    title: "Crafted with Intention",
-    description: {
-      raw: JSON.stringify({
-        nodeType: "document",
-        data: {},
-        content: [
-          {
-            nodeType: "paragraph",
-            data: {},
-            content: [{
-              nodeType: "text",
-              value: "Our premium botanical blends combine the finest cacao with carefully selected herbs and medicinal plants. Each blend is crafted to support your unique wellness journey, whether you seek emotional balance, inner calm, or grounding connection.",
-              marks: [],
-              data: {}
-            }]
-          },
-          {
-            nodeType: "paragraph",
-            data: {},
-            content: [{
-              nodeType: "text",
-              value: "From our signature Mood Magick blend to our lunar-inspired Moon Mylk and grounding Ritual Roots, every cup is an invitation to pause, reflect, and nourish your body and soul through mindful herbal practices.",
-              marks: [],
-              data: {}
-            }]
-          }
-        ]
-      })
-    },
-    cta: "Learn More"
-  };
-
-  const aboutData = data?.contentfulAboutHome || fallbackData;
-  const image = aboutData?.image?.gatsbyImageData;
+  const image = data?.contentfulAboutHome?.image?.gatsbyImageData;
 
   return (
     <section className="about">
@@ -94,22 +26,31 @@ const About = () => {
         <div className="about__grid">
           <div className="about__content">
             <h2 className="about__title">
-              {aboutData.title}
+              Real Cacao, Crafted with Intention
             </h2>
             <div className="about__text">
-              {documentToReactComponents(JSON.parse(aboutData.description.raw), options)}
+              <p>
+                Our blends start with minimally processed cacao and carefully chosen plant
+                allies. Each cup is made to support calm, steady energy and a slower rhythm,
+                whatever your day holds.
+              </p>
+              <p>
+                From our bright, steady Mood Magick cacao elixir to our calming Moon Mylk
+                turmeric latte and grounding Ritual Roots coffee alternative, every blend is an
+                invitation to pause, prepare something good, and enjoy it slowly.
+              </p>
             </div>
             <div className="about__cta">
               <Link to="/about" className="about__link">
-                {aboutData.cta}
+                Learn More
               </Link>
             </div>
           </div>
           <div className="about__image">
             {image ? (
-              <GatsbyImage 
-                image={image} 
-                alt={aboutData.title || "About Vee/Ra"} 
+              <GatsbyImage
+                image={image}
+                alt="Real cacao and plant allies crafted by Vee/Ra in Cape Town"
                 loading="lazy"
                 placeholder="blurred"
                 formats={['auto', 'webp', 'avif']}
@@ -127,4 +68,4 @@ const About = () => {
   );
 };
 
-export default About; 
+export default About;

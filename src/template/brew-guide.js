@@ -96,7 +96,7 @@ const BrewGuideTemplate = ({ data, pageContext }) => {
       <SEO
         title={`${brewGuide.title} – Vee/Ra Brew Guide`}
         description={seoDescription}
-        keywords={`${frontmatter.title}, brew guide, Vee/Ra, ceremonial cacao, coffee alternative, how to brew`}
+        keywords={`${frontmatter.title}, brew guide, Vee/Ra, real cacao, hot chocolate, coffee alternative, how to brew`}
         structuredData={brewSchemas}
       />
       

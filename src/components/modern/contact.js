@@ -8,8 +8,7 @@ const Contact = () => {
         <div className="contact__content">
           <h2 className="contact__title">Connect With Us</h2>
           <p className="contact__text">
-            Have questions about our blends or need wellness guidance? 
-            We're here to help you on your health journey.
+            Have questions about our blends, ingredients or how to make them part of your day? We're here to help.
           </p>
           <div className="contact__links">
             <a href="mailto:info@veera.co.za" className="contact__link">

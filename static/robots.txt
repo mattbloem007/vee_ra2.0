@@ -6,3 +6,4 @@ Disallow: /confirmation
 Disallow: /api/
 
 Sitemap: https://www.veera.co.za/sitemap-index.xml
+Sitemap: https://www.veera.co.za/sitemap.xml

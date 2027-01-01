@@ -4,7 +4,7 @@ slug: "blender-method-mood-magick"
 date: "2024-01-15"
 category: "brew guides"
 videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE"
-description: "The blender method creates a smooth, frothy texture that enhances the absorption of beneficial compounds in your Mood Magick blend. This method is perfect for those who prefer a creamy, well-mixed beverage with excellent bioavailability."
+description: "The blender method creates a smooth, frothy texture that brings out the full flavour and richness of your Mood Magick blend. This method is perfect for those who prefer a creamy, well-mixed beverage."
 icon: "../assets/images/brew-methods/mood-magick/blender-method-mood-magick.png"
 steps:
   - "Add 1½ - 2 Tbsp (15g) of Mood Magick to a high-speed blender"
@@ -17,7 +17,7 @@ products:
 
 # Blender Method - Mood Magick
 
-The blender method creates a smooth, frothy texture that enhances the absorption of the beneficial compounds in your Mood Magick blend. This method is perfect for those who prefer a creamy, well-mixed beverage with excellent bioavailability.
+The blender method creates a smooth, frothy texture that brings out the full flavour and richness of your Mood Magick blend. This method is perfect for those who prefer a creamy, well-mixed beverage.
 
 ## What You'll Need
 
@@ -32,7 +32,7 @@ The blender method creates a smooth, frothy texture that enhances the absorption
 Measure out 1½ - 2 Tbsp (15g) of Mood Magick into your blender container.
 
 ### Step 2: Add Hot Water
-Pour 8-12 ounces of hot water (just off the boil) over your blend. The hot water helps extract the full flavor and medicinal properties.
+Pour 8-12 ounces of hot water (just off the boil) over your blend. The hot water helps release the full flavour and aroma.
 
 ### Step 3: Blend to Perfection
 Start on low speed and gradually increase to high. Blend for 30-60 seconds until you achieve a smooth, frothy consistency.
@@ -49,6 +49,6 @@ Pour into your favourite cup and take a moment to appreciate the beautiful froth
 
 ## Why This Method Works
 
-The blender method creates a perfect emulsion of all the botanical compounds, ensuring you get the full spectrum of benefits from your Mood Magick blend. The high-speed blending breaks down the ingredients into easily digestible particles while creating that signature frothy texture.
+The blender method creates a smooth emulsion of all the ingredients, so every ingredient is evenly blended into a smooth, creamy cup with that signature frothy texture.
 
 Perfect for: Morning rituals, post-workout recovery, or anytime you want a smooth, luxurious Mood Magick experience.

@@ -1,0 +1,22 @@
+{
+  "id": "pure-cacao",
+  "title": "Pure Cacao",
+  "sections": {
+    "ingredients": {
+      "title": "Ingredients",
+      "content": "Cacao Powder*, Cacao Paste*, Desert Salt*\n\n*ORGANIC"
+    },
+    "brew-guide": {
+      "title": "Brew Guide",
+      "content": "Add 1½ - 2 Tbsp (about 15g) to a mug.\nPour over 250ml of hot (not boiling) milk of choice or water, and whisk or froth until smooth.\nSweeten to taste with honey or dates, if you like. Sit down. Sip slowly."
+    },
+    "shipping": {
+      "title": "Shipping",
+      "content": "Orders are typically processed within 1-2 business days. Shipping takes 2-5 business days. All packages are carefully packed to ensure your brews arrive in perfect condition.\n\nFree collection is available in Noordhoek – simply select this option at checkout.\n\nFor returns, please contact us on info@veera.co.za."
+    },
+    "additional-info": {
+      "title": "Additional Info",
+      "content": "Our bags are recyclable where possible. Refer to the bottom of the bag to see whether or not your bag is recyclable."
+    }
+  }
+}

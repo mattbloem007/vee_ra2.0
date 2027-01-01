@@ -4,7 +4,7 @@ slug: "jar-shaking-method-moon-mylk"
 date: "2024-01-17"
 category: "brew guides"
 videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE"
-description: "The jar shaking method offers quick and effective preparation for those seeking a simple yet potent Moon Mylk experience. This technique is perfect for on-the-go brewing and creates a well-mixed, consistent beverage."
+description: "The jar shaking method offers quick and effective preparation for those seeking a simple, flavourful Moon Mylk experience. This technique is perfect for on-the-go brewing and creates a well-mixed, consistent beverage."
 icon: "../assets/images/brew-methods/moon-mylk/jar-method-moon-mylk.png"
 steps:
   - "Add 1 heaped Tbsp (12.5g) of Moon Mylk to a jar or sealable flask"
@@ -55,7 +55,7 @@ Allow the mixture to settle for 1-2 minutes, then enjoy your perfectly brewed Mo
 
 ## Why This Method Works
 
-The jar shaking method creates a simple emulsion that effectively combines all the botanical compounds in your Moon Mylk blend. The shaking action helps break down the ingredients and creates a smooth, drinkable consistency.
+The jar shaking method creates a simple emulsion that effectively combines all the ingredients in your Moon Mylk blend. The shaking action helps break down the ingredients and creates a smooth, drinkable consistency.
 
 Perfect for: Travel, camping, evening rituals, or when you want a simple, no-fuss Moon Mylk brewing method.
 

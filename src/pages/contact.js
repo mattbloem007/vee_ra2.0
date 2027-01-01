@@ -10,7 +10,7 @@ const ContactPage = () => {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Vee/Ra Botanical Blends",
-    "description": "Premium health and longevity brand offering botanical blends and natural supplements",
+    "description": "Vee/Ra makes real cacao drinks and botanical blends, slowly crafted by hand in Cape Town.",
     "url": "https://www.veera.co.za/contact/",
     "@id": "https://www.veera.co.za/#localbusiness",
     "image": "https://www.veera.co.za/logo.png",
@@ -36,8 +36,8 @@ const ContactPage = () => {
     <Layout>
       <SEO 
         title="Contact Us"
-        description="Get in touch with Vee/Ra Botanical Blends. We're here to help you with questions about our premium botanical blends and wellness solutions."
-        keywords="contact Vee/Ra, botanical blends support, wellness consultation, health supplements help, customer service"
+        description="Get in touch with Vee/Ra Botanical Blends. We're here to help with questions about our real cacao drinks, ingredients or your order."
+        keywords="contact Vee/Ra, real cacao drinks, botanical blends, customer support, Cape Town"
         structuredData={structuredData}
       />
       
@@ -48,8 +48,8 @@ const ContactPage = () => {
             <div className="contact-hero__content">
               <h1>Get in Touch</h1>
               <p className="contact-hero__subtitle">
-                Have questions about our botanical blends or need wellness guidance? 
-                We're here to help you on your health journey.
+                Have questions about our blends, ingredients or how to make them part of
+                your day? We're here to help.
               </p>
             </div>
           </div>
@@ -102,7 +102,7 @@ const ContactPage = () => {
                                                 @veera_cacao
                        </a>
                     </p>
-                    <p>Stay updated with our journey and the latest wellness tips.</p>
+                    <p>Follow along for brew ideas, recipes and daily rituals.</p>
                   </div>
                 </div>
                 

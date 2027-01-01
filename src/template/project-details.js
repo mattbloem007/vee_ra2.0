@@ -5,6 +5,7 @@ import Layout from "../components/layout";
 import SEO from "../components/seo";
 import { buildBreadcrumbSchema, richTextToPlain, truncate, absoluteUrl } from "../utils/schemaBuilders";
 import { slugify } from "../utils/utilityFunctions";
+import { getProductCopy } from "../data/productCopy";
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import { BLOCKS, MARKS } from "@contentful/rich-text-types";
 
@@ -34,10 +35,11 @@ const ProjectDetails = ({ data }) => {
   const projectPath = `/project/${slugify(project.name)}/`;
   const projectUrl = absoluteUrl(projectPath, siteUrl);
   const seoTitle = project.title || project.name;
+  const copy = getProductCopy(project.projectId) || getProductCopy(project.name) || getProductCopy(project.title);
   const plainBody = truncate(richTextToPlain(project.body?.raw), 160);
-  const seoDescription = plainBody && plainBody.length > 20
+  const seoDescription = copy?.shortDescription || (plainBody && plainBody.length > 20
     ? plainBody
-    : `${seoTitle} by Vee/Ra Botanical Blends – premium botanical blends for wellness, ritual and inner harmony.`;
+    : `${seoTitle} by Vee/Ra Botanical Blends – real cacao drinks and botanical blends, slowly crafted in Cape Town.`);
   const seoImage = project.featuredImage?.gatsbyImageData?.images?.fallback?.src;
   const schemas = [
     {
@@ -59,14 +61,14 @@ const ProjectDetails = ({ data }) => {
       siteUrl
     ),
   ].filter(Boolean);
-  
+
   const handleBuyNow = () => {
     if (project.title === "Moon Mylk") {
-      navigate(`/store/${slugify("Moon Mylk - Gaba Food Supplement")}/`);
+      navigate("/store/moon-mylk/");
     } else if (project.title === "Mood Magick") {
-      navigate(`/store/${slugify("Mood Magick - Raw Cacao Drink")}/`);
+      navigate("/store/mood-magick/");
     } else if (project.title === "Ritual Roots") {
-      navigate(`/store/${slugify("Ritual Roots - Immunity Booster Drink")}/`);
+      navigate("/store/ritual-roots/");
     }
   };
 
@@ -93,13 +95,13 @@ const ProjectDetails = ({ data }) => {
             {/* Project Header */}
             <header className="project-header">
               <h1 className="project-title">{project.title}</h1>
-              
+
             </header>
 
             {/* Project Image */}
             {project.featuredImage && (
               <div className="project-image">
-                <GatsbyImage 
+                <GatsbyImage
                   image={project.featuredImage.gatsbyImageData}
                   alt={project.title}
                   className="project-image__main"
@@ -118,7 +120,61 @@ const ProjectDetails = ({ data }) => {
             )*/}
 
             {/* Project Details */}
-            {project.body && (
+            {copy ? (
+              <>
+                <div className="project-details">
+                  <h2>About this blend</h2>
+                  <div className="project-details__content">
+                    <p>{copy.shortDescription}</p>
+                    {copy.atAGlance && copy.atAGlance.length > 0 && (
+                      <>
+                        <h3>At a glance</h3>
+                        <ul>
+                          {copy.atAGlance.map((item, index) => (
+                            <li key={index}>{item}</li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </div>
+                </div>
+                {copy.why && (
+                  <div className="project-details">
+                    <h2>{copy.why.title}</h2>
+                    <div className="project-details__content">
+                      <p>{copy.why.intro}</p>
+                      <ul>
+                        {copy.why.points.map((point, index) => (
+                          <li key={index}>
+                            <strong>{point.heading}</strong> {point.text}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+                {copy.story && (
+                  <div className="project-details">
+                    <h2>{copy.storyTitle || 'Our story'}</h2>
+                    <div className="project-details__content">
+                      <p>{copy.story}</p>
+                    </div>
+                  </div>
+                )}
+                {copy.howTo && copy.howTo.length > 0 && (
+                  <div className="project-details">
+                    <h2>{copy.howToTitle || 'How to make it'}</h2>
+                    <div className="project-details__content">
+                      <ol>
+                        {copy.howTo.map((step, index) => (
+                          <li key={index}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : project.body && (
               <div className="project-details">
                 <h2>Project details</h2>
                 <div className="project-details__content">
